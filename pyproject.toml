@@ -23,3 +23,6 @@ dev = ["pytest>=8,<10"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "live: drives real provider APIs; skipped unless keys are configured",
+]

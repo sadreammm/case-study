@@ -1,6 +1,7 @@
 from base64 import b64encode
-import json
 import os
+import queue as queue_module
+import threading
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from html import escape
@@ -11,6 +12,8 @@ from zoneinfo import ZoneInfo
 import httpx
 import streamlit as st
 from dotenv import load_dotenv
+
+from cars.sse import parse_sse
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
@@ -154,7 +157,7 @@ def act(function, *args):
 
 
 def money(value):
-    return f"AED {value:,}" if value is not None else "Price not stated"
+    return f"AED {value:,}" if value is not None else "Price on request"
 
 
 def car_name(row):
@@ -194,16 +197,20 @@ def vehicle_media(row, *, badge=True):
 
 
 def vehicle_facts(row):
-    odometer = row["mileage_km"]
+    odometer = row.get("mileage_km")
     mileage = f"{odometer:,} km" if odometer is not None else "Mileage not listed"
+    extras = [row.get("body_type"), row.get("fuel"), row.get("transmission"),
+              (row.get("regional_spec") or "").upper()]
+    labels = [value.title() if value not in {"suv"} else "SUV" for value in extras if value]
     spec = row["trim"].upper() if row["trim"] else ""
-    return f'<span>{mileage}</span>' + (f'<span>{escape(spec)}</span>' if spec else "")
+    chips = "".join(f"<span>{escape(label)}</span>" for label in [spec, *labels] if label)
+    return f'<span>{mileage}</span>' + chips
 
 
 def car_card(row, key):
     saved = row["id"] in state.profile.get("saved", [])
     title = escape(car_name(row))
-    asking = row["asking_price_aed"]
+    asking = row.get("asking_price_aed")
     with st.container(key=f"car-{key}"):
         st.html(f'{vehicle_media(row)}<div class="vehicle-info">'
                 f'<div class="vehicle-kicker">Listing #{row["id"]}</div><h3>{title}</h3>'
@@ -266,11 +273,24 @@ def filter_labels(filters):
 def render_comparison(rows):
     cards = []
     for row in rows:
-        mileage = f'{row["mileage_km"]:,} km' if row["mileage_km"] is not None else "Not stated"
-        warranty = row["evidence"].get("warranty", {}).get("quote", "Not stated")
-        entries = [("Asking price", money(row["asking_price_aed"])), ("Mileage", mileage),
-                   ("Demo viewing", "Eligible" if row["managed"] else "No demo calendar"), ("Warranty wording", warranty)]
-        specs = "".join(f'<div><dt>{label}</dt><dd>{escape(value)}</dd></div>' for label, value in entries)
+        odometer = row.get("mileage_km")
+        mileage = f"{odometer:,} km" if odometer is not None else "Not stated"
+        evidence = row.get("evidence") or {}
+        warranty = evidence.get("warranty", {}).get("quote", "Not stated")
+        instalment = row.get("monthly_instalment_aed")
+        entries = [("Asking price", money(row.get("asking_price_aed"))), ("Mileage", mileage),
+                   ("Monthly instalment", money(instalment) if instalment is not None else "Not stated"),
+                   ("Body", (row.get("body_type") or "Not stated").title()),
+                   ("Fuel", (row.get("fuel") or "Not stated").title()),
+                   ("Transmission", (row.get("transmission") or "Not stated").title()),
+                   ("Regional spec", (row.get("regional_spec") or "Not stated").upper()),
+                   ("Exterior", (row.get("exterior_colour") or "Not stated").title()),
+                   ("Accident history", evidence.get("accident_history", {}).get("value", "Not stated")),
+                   ("Service history", evidence.get("service_history", {}).get("value", "Not stated")),
+                   ("Features", ", ".join(row.get("features", [])) or "Not stated"),
+                   ("Warranty wording", warranty),
+                   ("Demo viewing", "Eligible" if row["managed"] else "No demo calendar")]
+        specs = "".join(f'<div><dt>{label}</dt><dd>{escape(str(value))}</dd></div>' for label, value in entries)
         cards.append(f'<article class="comparison-card">{vehicle_media(row, badge=False)}<div class="comparison-info">'
                      f'<div class="vehicle-kicker">Listing #{row["id"]}</div><h3>{escape(car_name(row))}</h3>'
                      f'<dl>{specs}</dl></div></article>')
@@ -289,7 +309,7 @@ def show_reply(reply):
             st.success(plain(reply["text"]), icon=":material/check_circle:")
         else:
             st.markdown(prose(reply["text"]) if reply.get("answer_provider") else plain(reply["text"]))
-        if labels := filter_labels(reply.get("filters", {})):
+        if labels := filter_labels(reply.get("filters") or {}):
             chips = "".join(f'<span>{escape(label)}</span>' for label in labels)
             st.html(f'<div class="filter-chips" aria-label="Search filters">{chips}</div>')
         display = reply.get("presentation", "comparison" if reply["mode"] == "compare" else "cards")
@@ -334,39 +354,75 @@ def stream_turn(payload):
     request_id = payload["request_id"]
     render_user(payload["message"], request_id)
     with st.chat_message("assistant", avatar=str(ROOT / "assets" / "flame.png")):
-        status = st.empty()
-        status.caption("Checking your request…")
+        box = st.status("Checking your request…", expanded=True)
+        placeholder = st.empty()
         final = None
+        reset = False
+        events: queue_module.Queue = queue_module.Queue()
+        profile_token = state.profile_token
 
-        def text_chunks(response):
-            nonlocal final
-            kind = ""
-            generated_prose = False
-            for line in response.iter_lines():
-                if line.startswith("event: "):
-                    kind = line[7:]
-                elif line.startswith("data: "):
-                    data = json.loads(line[6:])
-                    if kind == "status":
-                        status.caption(data["message"])
-                    elif kind == "results":
-                        status.caption(f'{len(data["listings"])} listings ready')
-                        generated_prose = bool(data.get("answer_provider"))
-                    elif kind == "text":
-                        status.empty()
-                        yield prose(data["delta"]) if generated_prose else plain(data["delta"])
-                    elif kind == "done":
-                        final = data
-                    elif kind == "error":
-                        raise ApiError(data["message"], data.get("status", 503), data.get("code"))
+        def reader():
+            try:
+                with httpx.Client(base_url=API, timeout=httpx.Timeout(8, read=90)) as client:
+                    with client.stream("POST", endpoint + "/chat",
+                                       headers={"X-Profile-Token": profile_token}, json=payload) as response:
+                        if not response.is_success:
+                            response.read()
+                            events.put(("__http_error__", api_error(response)))
+                            return
+                        for kind, data in parse_sse(response.iter_lines()):
+                            events.put((kind, data))
+            except Exception as error:  # marshalled to the main thread
+                events.put(("__exception__", error))
+            finally:
+                events.put(("__end__", None))
+
+        threading.Thread(target=reader, daemon=True).start()
+
+        def chunks():
+            nonlocal final, reset
+            writing = False
+            while True:
+                kind, data = events.get()
+                if kind == "__end__":
+                    return
+                if kind == "__exception__":
+                    raise data
+                if kind == "__http_error__":
+                    raise data
+                if kind == "status":
+                    box.update(label=data.get("message") or "Working…")
+                elif kind == "tool":
+                    if data.get("phase") == "end":
+                        tool = data["name"].replace("_", " ").title()
+                        box.write(f'{tool} · {data.get("duration_ms", 0)} ms')
+                elif kind in {"listings", "results"}:
+                    box.update(label=f'{len(data.get("listings", []))} listings ready')
+                elif kind == "text":
+                    if not writing:
+                        writing = True
+                        box.update(label="Writing the answer…", state="complete", expanded=False)
+                    yield prose(data.get("delta", ""))
+                elif kind == "text_reset":
+                    reset = True
+                    return
+                elif kind == "choices":
+                    pass
+                elif kind == "done":
+                    final = data
+                    return
+                elif kind == "error":
+                    raise ApiError(data["message"], data.get("status", 503), data.get("code"))
 
         try:
-            with http(API).stream("POST", endpoint + "/chat", headers={"X-Profile-Token": state.profile_token},
-                               json=payload, timeout=50) as response:
-                if not response.is_success:
-                    response.read()
-                    raise api_error(response)
-                st.write_stream(text_chunks(response))
+            while True:
+                reset = False
+                with placeholder.container():
+                    st.write_stream(chunks())
+                if not reset:
+                    break
+                placeholder.empty()
+            box.update(state="complete", expanded=False)
             if final is None:
                 final = api("GET", endpoint + f"/turns/{request_id}")
         except (httpx.HTTPError, ValueError) as error:
@@ -382,9 +438,8 @@ def stream_turn(payload):
             except (httpx.HTTPError, ValueError):
                 state.turn_error = (str(error) if isinstance(error, ApiError) else
                                     "The reply was interrupted. Retry the same message to check whether it completed.")
-                status.empty()
-                st.warning(state.turn_error)
-                return
+                box.update(label="The assistant couldn’t finish this reply", state="error", expanded=False)
+                st.rerun()
         state.chat_title = final.get("chat_title", state.chat_title)
         state.history.append({"message": payload["message"], "reply": final})
         state.pending = None
@@ -425,15 +480,37 @@ def detail_panel():
     row = state.detail
     st.html(f'{vehicle_media(row)}<div class="detail-intro"><div class="vehicle-kicker">Listing #{row["id"]}</div>'
             f'<h3>{escape(car_name(row))}</h3><div class="vehicle-facts">{vehicle_facts(row)}</div>'
-            f'<div class="vehicle-price">{money(row["asking_price_aed"])}</div></div>')
+            f'<div class="vehicle-price">{money(row.get("asking_price_aed"))}</div></div>')
     evidence = row["evidence"]
+    if row.get("summary"):
+        st.markdown(plain(row["summary"]))
     if evidence:
-        names = {"price": "Asking price", "mileage": "Mileage", "warranty": "Warranty", "monthly": "Advertised instalment"}
-        notes = "".join(f'<div><dt>{escape(names.get(key, key.title()))}</dt><dd>{escape(fact["quote"])}</dd></div>'
-                        for key, fact in evidence.items())
-        st.html(f'<div class="seller-notes"><h4>Seller’s listing</h4><p>{escape(row["title"])}</p><dl>{notes}</dl></div>')
-    else:
-        st.text(row["title"])
+        names = {"price": "Asking price", "mileage": "Mileage", "warranty": "Warranty",
+                 "monthly": "Advertised instalment", "asking_price_aed": "Asking price",
+                 "mileage_km": "Mileage", "monthly_instalment_aed": "Advertised instalment",
+                 "exterior_colour": "Exterior colour", "interior_colour": "Interior colour",
+                 "body_type": "Body type", "fuel": "Fuel", "transmission": "Transmission",
+                 "regional_spec": "Regional spec", "engine": "Engine", "cylinders": "Cylinders",
+                 "accident_history": "Accident history", "service_history": "Service history",
+                 "warranty_end": "Warranty end", "service_contract": "Service contract",
+                 "seller_type": "Seller type", "condition_summary": "Condition"}
+        entries = []
+        aliases = {"price": "asking_price_aed", "mileage": "mileage_km", "monthly": "monthly_instalment_aed"}
+        for key, fact in evidence.items():
+            if key in aliases and aliases[key] in evidence:
+                continue
+            if key == "features":
+                for item in fact.get("items", [{"value": name, "quote": fact.get("quote", "")}
+                                               for name in fact.get("value", [])]):
+                    entries.append(("Feature", item["value"], item["quote"]))
+                continue
+            entries.append((names.get(key, key.replace("_", " ").title()), fact.get("value"), fact.get("quote")))
+        notes = "".join(f'<div><dt>{escape(label)}</dt><dd>{escape(str(value))}'
+                        f'<small>“{escape(str(quote))}”</small></dd></div>' for label, value, quote in entries)
+        st.html(f'<div class="seller-notes"><h4>Extracted facts and seller wording</h4><dl>{notes}</dl></div>')
+    if row.get("description"):
+        with st.expander("Full seller description"):
+            st.text(row["description"])
     if row.get("match_excerpt"):
         st.caption(plain(f'From the listing description · {row["match_excerpt"]}'))
     if not row["managed"]:
@@ -678,7 +755,7 @@ def result_actions(reply):
     if reply["mode"] not in {"results", "shortlist"} and not reply.get("has_more"):
         return
     rows = reply["listings"]
-    filters = reply.get("filters", {})
+    filters = reply.get("filters") or {}
     with st.container(horizontal=True, key="result-actions", gap="small"):
         if rows:
             compare_button(rows, "compare-matches")
@@ -858,7 +935,8 @@ def render_account():
             act(switch_profile)
     if state.history:
         provider = state.history[-1]["reply"].get("provider")
-        route = {"gemini": "Google Gemini", "claude": "Anthropic Claude", "catalog": "Built-in action",
+        route = {"gemini": "Google Gemini", "claude": "Anthropic Claude", "openrouter": "OpenRouter · Claude Haiku 5.5",
+                 "openrouter-fallback": "OpenRouter · fallback model", "catalog": "Built-in action",
                  "local": "Local rules"}.get(provider)
         if route:
             st.caption(f"Latest reply in this conversation · {route}")

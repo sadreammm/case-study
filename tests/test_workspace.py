@@ -1,8 +1,6 @@
-import json
-import sqlite3
+﻿import sqlite3
 from uuid import uuid4
 
-import httpx
 from fastapi.testclient import TestClient
 
 from test_api import app_for, start, turn
@@ -72,31 +70,6 @@ def test_recent_title_stays_with_the_opening_request(tmp_path, monkeypatch):
         db.execute("UPDATE sessions SET state=json_set(state,'$.chat_title','Booked a viewing','$.title_version',2)")
     with TestClient(app_for(tmp_path)) as client:
         assert client.get(f"/sessions/{session}", headers=headers).json()["title"] == "3 used cars under AED 50k"
-
-
-def test_gemini_titles_the_opening_request_during_intent_classification(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("EMBEDDINGS", "off")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-gemini")
-    calls = []
-
-    def respond(request):
-        body = json.loads(request.content)
-        context = json.loads(body["contents"][0]["parts"][0]["text"])
-        calls.append(context["needs_title"])
-        decision = {"intent": "search", "filters": {"body_style": "suv", "max_price": 80_000},
-                    "proposed_title": "White family SUVs under AED 80k"}
-        if "Toyota" in context["message"]:
-            decision = {"intent": "search", "filters": {"make": "toyota"}, "proposed_title": "Toyota cars for commuting"}
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(decision)}]}}]})
-
-    with TestClient(app_for(tmp_path, transport=httpx.MockTransport(respond))) as client:
-        session, headers = start(client)
-        result = turn(client, session, headers, "I need a white SUV for family trips under AED 80,000")
-        assert result["chat_title"] == "White family SUVs under AED 80k"
-        followup = turn(client, session, headers, "Find Toyota cars for commuting instead")
-        assert followup["chat_title"] == result["chat_title"] and calls == [True, False]
 
 
 def test_account_shortlist_and_bookings_are_scoped(tmp_path, monkeypatch):

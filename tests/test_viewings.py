@@ -1,10 +1,8 @@
-import json
-import sqlite3
+﻿import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from uuid import uuid4
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -208,43 +206,6 @@ def test_turn_and_booking_roll_back_together_then_retry(calendar, monkeypatch):
     assert calendar.get(f"/sessions/{session}/turns/{request}", headers=headers).status_code == 404
     monkeypatch.setattr(Store, "record_viewing", staticmethod(original))
     assert receipt(turn(calendar, session, headers, message, request))["slot"].endswith("09:00:00+04:00")
-
-
-def test_model_date_id_and_write_action_cannot_override_user(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("EMBEDDINGS", "off")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-key")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    wrong = {"intent": "viewing", "listing_ids": [80], "viewing_action": "book", "viewing_date": "Saturday", "viewing_time": "3pm"}
-    def respond(request):
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(wrong)}]}}]})
-
-    with TestClient(create_app(runtime=tmp_path, now=lambda: NOW, transport=httpx.MockTransport(respond))) as client:
-        session, headers = start(client)
-        probe = turn(client, session, headers, "Is #12 free tomorrow at 9am?")
-        assert probe["provider"] == "gemini" and probe["schedule"]["listing_id"] == 12 and not bookings(client, headers)
-        actual = receipt(turn(client, session, headers, "Book #12 tomorrow at 9am"))
-        assert actual["listing_id"] == 12 and actual["slot"] == "2026-11-27T09:00:00+04:00"
-
-
-def test_provider_rate_limit_uses_calendar_during_cooldown(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("EMBEDDINGS", "off")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-key")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    attempts = []
-
-    def limited(request):
-        attempts.append(request.url.host)
-        return httpx.Response(429, headers={"Retry-After": "30"}, json={"error": "quota"})
-
-    with TestClient(create_app(runtime=tmp_path, now=lambda: NOW, transport=httpx.MockTransport(limited))) as client:
-        session, headers = start(client)
-        result = turn(client, session, headers, "Book #12 tomorrow")
-        assert result["provider"] == "local" and result["schedule"]["status"] == "options"
-        result = turn(client, session, headers, "9am")
-        assert result["provider"] == "local" and receipt(result)["slot"].endswith("09:00:00+04:00")
-    assert attempts == ["generativelanguage.googleapis.com"]
 
 
 def test_legacy_booking_receipt_survives_move_and_cancellation(tmp_path, monkeypatch):

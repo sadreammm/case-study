@@ -1,11 +1,11 @@
-from contextlib import closing
+﻿from contextlib import closing
 from datetime import datetime
 from uuid import uuid4
 
 from cars.inventory import connect, extract_facts, import_inventory, listing_payload
 from cars.search import Search
 from cars.store import DUBAI, Store
-from conftest import WORKBOOK
+from support import WORKBOOK
 
 
 def test_real_catalog_and_reimport(inventory_db):

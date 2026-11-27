@@ -1,6 +1,8 @@
+import json
 import socket
 import threading
 import time
+from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -56,6 +58,51 @@ def click(app, caption):
 def chat(app, message):
     app.chat_input[0].set_value(message).run()
     assert not app.exception
+
+
+def test_streamlit_renders_streamed_comparison_with_missing_facts(local_backend, monkeypatch):
+    @contextmanager
+    def stream(client, method, url, **kwargs):
+        request_id = kwargs["json"]["request_id"]
+        rows = [
+            {"id": 12, "year": 2019, "make": "mazda", "model": "3", "trim": "", "managed": True},
+            {"id": 21, "year": 2011, "make": "lincoln", "model": "mkx", "trim": "", "managed": False},
+        ]
+        events = [
+            ("tool", {"phase": "end", "name": "compare_listings", "duration_ms": 3}),
+            ("text", {"delta": "Partial reply."}),
+            ("text_reset", {}),
+            ("text", {"delta": "Here are the two cars."}),
+            ("done", {"text": "Here are the two cars.", "mode": "compare", "presentation": "comparison",
+                      "request_id": request_id, "listings": rows, "filters": None, "viewing_id": None}),
+        ]
+        payload = "".join(f"event: {kind}\ndata: {json.dumps(data)}\n\n" for kind, data in events)
+        yield httpx.Response(200, text=payload)
+
+    monkeypatch.setattr(httpx.Client, "stream", stream)
+    app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=20).run()
+    chat(app, "Compare #12 and #21")
+    assert any(item.value.count('class="comparison-card"') == 2 and "Not stated" in item.value
+               for item in app.get("html"))
+    assert any(item.value == "Here are the two cars." for item in app.markdown)
+
+
+@pytest.mark.parametrize("events", [
+    'event: error\ndata: {"message": "The assistant could not finish that request.", "status": 503}\n\n',
+    'event: status\ndata: {"message": "Working"}\n\n',
+])
+def test_streamlit_recovers_from_a_failed_or_empty_stream(local_backend, monkeypatch, events):
+    @contextmanager
+    def stream(client, method, url, **kwargs):
+        yield httpx.Response(200, text=events)
+
+    monkeypatch.setattr(httpx.Client, "stream", stream)
+    app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py", default_timeout=20).run()
+    chat(app, "Show me Mazdas")
+    assert app.warning
+    assert any(button.label == "Retry message" for button in app.button)
+    click(app, "Discard message")
+    assert not app.session_state["pending"]
 
 
 def test_streamlit_comparison_and_recovery_choices(local_backend):

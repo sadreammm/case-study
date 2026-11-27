@@ -12,7 +12,7 @@ from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from cars.inventory import connect
+from cars.inventory import connect, public_text
 from cars.titles import TITLE_VERSION, UNTITLED_CHAT, opening_title, tidy_title
 
 DUBAI = ZoneInfo("Asia/Dubai")
@@ -30,6 +30,10 @@ class Problem(Exception):
         super().__init__(message)
         self.status = status
         self.code = code
+
+
+def public_needs(value):
+    return " ".join(public_text(value or "").split())[:250]
 
 
 def fresh_state():
@@ -68,6 +72,22 @@ class Store:
                     profile_id TEXT PRIMARY KEY REFERENCES profiles(id),
                     min_price INTEGER, max_price INTEGER NOT NULL, needs TEXT NOT NULL, updated_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS pending_actions (
+                    token TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id),
+                    kind TEXT NOT NULL, payload TEXT NOT NULL, created_at TEXT NOT NULL,
+                    expires_at TEXT NOT NULL, used_at TEXT
+                );
+                CREATE TABLE IF NOT EXISTS contact_requests (
+                    reference TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id),
+                    listing_id INTEGER NOT NULL, min_price INTEGER, max_price INTEGER,
+                    needs TEXT NOT NULL, preferred_time TEXT NOT NULL, status TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS search_alerts (
+                    id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profiles(id),
+                    filters TEXT NOT NULL, label TEXT NOT NULL, created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS alerts_profile ON search_alerts (profile_id);
                 CREATE INDEX IF NOT EXISTS sessions_profile ON sessions (profile_id);
                 CREATE INDEX IF NOT EXISTS turns_session_revision ON turns (session_id, revision);
                 CREATE INDEX IF NOT EXISTS bookings_profile_slot ON bookings (profile_id, slot);
@@ -215,6 +235,91 @@ class Store:
             return {"session": state, "revision": row["revision"], "needs_title": not row["title"] and not state.get("opening_title_set"),
                     "profile": self.profile_from(db, token), "history": history}
 
+    def agent_snapshot(self, token, session, limit=20):
+        """Conversation context for the agent: recent turns verbatim, older turns summarised."""
+        with closing(connect(self.database)) as db:
+            row = self.require_session(db, token, session)
+            turns = db.execute(
+                "SELECT message,result FROM turns WHERE session_id=? ORDER BY revision", (session,)
+            ).fetchall()
+            profile = self.profile_from(db, token)
+        total = len(turns)
+        recent = turns[-limit:]
+        older = turns[:-limit]
+        topics = [turn["message"].strip().split("\n")[0][:90] for turn in older[-12:]]
+        summary = ("Earlier in this chat: " + f"{len(older)} turns. Topics: " + "; ".join(topics) + ".") if older else ""
+        history = [{"user": turn["message"], "assistant": json.loads(turn["result"]).get("text", "")}
+                   for turn in recent]
+        state = json.loads(row["state"])
+        return {"session": state, "revision": row["revision"], "profile": profile,
+                "needs_title": not row["title"] and not state.get("opening_title_set"),
+                "history": history, "older_summary": summary, "turn_count": total}
+
+    def create_action(self, token, kind, payload, ttl_minutes=30):
+        now = self.now()
+        action_token = secrets.token_urlsafe(12)
+        with self.transaction() as db:
+            self.profile_from(db, token)
+            db.execute("INSERT INTO pending_actions VALUES (?,?,?,?,?,?,NULL)", (
+                action_token, token, kind, json.dumps(payload, ensure_ascii=False), now.isoformat(),
+                (now + timedelta(minutes=ttl_minutes)).isoformat(),
+            ))
+        return action_token
+
+    def consume_action(self, token, action_token, kind, *, current_request=None):
+        """Validate and burn a proposal token. Returns the stored payload or raises Problem.
+
+        A token created during the current turn cannot be consumed in that same turn:
+        the buyer must see the proposal and confirm in a later message.
+        """
+        with self.transaction() as db:
+            self.profile_from(db, token)
+            row = db.execute("SELECT * FROM pending_actions WHERE token=?", (action_token,)).fetchone()
+            if row is None or row["profile_id"] != token or row["kind"] != kind:
+                raise Problem("That confirmation has expired or is not valid. Ask me for a fresh proposal.",
+                              409, "confirmation_invalid")
+            if row["used_at"] is not None:
+                raise Problem("That confirmation was already used. Ask me to check the current state.",
+                              409, "confirmation_reused")
+            if row["expires_at"] <= self.now().isoformat():
+                raise Problem("That confirmation has expired. Ask me for a fresh proposal.", 409, "confirmation_expired")
+            payload = json.loads(row["payload"])
+            if current_request is not None and payload.get("created_request") == current_request:
+                raise Problem("The buyer has not confirmed yet. Show the proposal and wait for their next message.",
+                              409, "confirmation_too_soon")
+            db.execute("UPDATE pending_actions SET used_at=? WHERE token=?", (self.now().isoformat(), action_token))
+        return payload
+
+    def contact_request(self, token, listing_id, *, min_price=None, max_price=None, needs="", preferred_time=""):
+        reference = "CR-" + secrets.token_hex(4).upper()
+        with self.transaction() as db:
+            self.profile_from(db, token)
+            db.execute("INSERT INTO contact_requests VALUES (?,?,?,?,?,?,?,?,?)", (
+                reference, token, listing_id, min_price, max_price, public_needs(needs), preferred_time,
+                "recorded", self.now().isoformat(),
+            ))
+        return reference
+
+    def contact_requests(self, token):
+        with closing(connect(self.database)) as db:
+            self.profile_from(db, token)
+            return [dict(row) for row in db.execute(
+                "SELECT * FROM contact_requests WHERE profile_id=? ORDER BY created_at", (token,))]
+
+    def create_alert(self, token, filters, label):
+        alert_id = "AL-" + secrets.token_hex(4).upper()
+        with self.transaction() as db:
+            self.profile_from(db, token)
+            db.execute("INSERT INTO search_alerts VALUES (?,?,?,?,?)", (
+                alert_id, token, json.dumps(filters, ensure_ascii=False), label[:140], self.now().isoformat()))
+        return alert_id
+
+    def alerts(self, token):
+        with closing(connect(self.database)) as db:
+            self.profile_from(db, token)
+            return [{**dict(row), "filters": json.loads(row["filters"])} for row in db.execute(
+                "SELECT * FROM search_alerts WHERE profile_id=? ORDER BY created_at", (token,))]
+
     def get_turn(self, token, session, request_id, message=None):
         with closing(connect(self.database)) as db:
             self.require_session(db, token, session)
@@ -235,6 +340,17 @@ class Store:
             self.merge_profile(db, token, profile, changes)
         self.refresh_leads_csv()
         return profile
+
+    def record_search(self, token, label, filters):
+        """Remember a search for long-term memory without touching budget, needs or the leads CSV."""
+        if not label:
+            return
+        with self.transaction() as db:
+            profile = self.profile_from(db, token)
+            if not profile["inquiries"] or profile["inquiries"][-1] != label:
+                profile["inquiries"] = (profile["inquiries"] + [label])[-5:]
+            profile["last_search"] = filters
+            db.execute("UPDATE profiles SET data=? WHERE id=?", (json.dumps(profile), token))
 
     def merge_profile(self, db, token, profile, changes):
         add, remove = changes.pop("shortlist_add", ()), changes.pop("shortlist_remove", ())

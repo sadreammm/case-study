@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import os
@@ -13,11 +14,11 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from httpx import HTTPError
 from pydantic import BaseModel, ConfigDict, Field
 
-from cars.answers import AnswerAgent
-from cars.chat import Chat
+from cars.agent import Agent
+from cars.agents.local import LocalAgent
 from cars.embeddings import GeminiEmbedder
-from cars.intent import ProviderRouter
 from cars.inventory import import_inventory, public_text
+from cars.providers import configured_providers
 from cars.search import Filters, LocalEmbedder, Search
 from cars.store import Problem, Store
 
@@ -60,7 +61,13 @@ class ChatTitleInput(BaseModel):
 
 
 def event(kind, payload):
-    return f"event: {kind}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+    return f"event: {kind}\ndata: {json.dumps(payload, ensure_ascii=False, default=str)}\n\n"
+
+
+def providers_for(transport=None):
+    if os.getenv("AI_MODE", "auto").casefold() == "local":
+        return []
+    return configured_providers(transport)
 
 
 def create_app(*, workbook=None, runtime=None, transport=None, answer_transport=None, now=None):
@@ -71,7 +78,7 @@ def create_app(*, workbook=None, runtime=None, transport=None, answer_transport=
         database = directory / "cars.sqlite3"
         source = Path(workbook or os.getenv("CARS_WORKBOOK") or ROOT / "Copy_of_sample_cars_dataset.xlsx")
         ids = frozenset(int(value) for value in os.getenv("DEMO_MANAGED_IDS", "4,12,80").split(",") if value.strip())
-        version = import_inventory(source, database, ids)
+        version = await asyncio.to_thread(import_inventory, source, database, ids)
         embedder = None
         try:
             embedding_mode = os.getenv("EMBEDDINGS", "off")
@@ -83,20 +90,12 @@ def create_app(*, workbook=None, runtime=None, transport=None, answer_transport=
         except (HTTPError, ImportError, OSError, RuntimeError, ValueError) as error:
             LOG.warning("Semantic index unavailable (%s); using lexical search", type(error).__name__)
             search = Search(database, version)
-        use_providers = os.getenv("AI_MODE", "auto") != "local"
-        ck = os.getenv("ANTHROPIC_API_KEY") if use_providers else None
-        gk = os.getenv("GEMINI_API_KEY") if use_providers else None
-        gemini = (gk, os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")) if gk else None
-        router = ProviderRouter(
-            search, claude=(ck, os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5")) if ck else None,
-            gemini=gemini, transport=transport,
-        )
-        answer_model = gemini if transport is None or answer_transport is not None else None
-        answerer = AnswerAgent(answer_model, cooldown=router.cooldown_until, transport=answer_transport)
         store = Store(database, directory / "leads.csv", **({"now": now} if now else {}))
         store.refresh_leads_csv()
-        api.state.search, api.state.store, api.state.router = search, store, router
-        api.state.chat = Chat(search, store, router, answerer)
+        providers = providers_for(transport or answer_transport)
+        agent = Agent(search, store, providers) if providers else LocalAgent(search, store)
+        api.state.search, api.state.store, api.state.agent = search, store, agent
+        api.state.providers = [provider.name for provider in providers]
         yield
 
     api = FastAPI(title="Car search API", lifespan=lifespan)
@@ -109,8 +108,8 @@ def create_app(*, workbook=None, runtime=None, transport=None, answer_transport=
     def health():
         return {"status": "ready", "listings": len(api.state.search.terms), "semantic": bool(api.state.search.vectors),
                 "embedding_model": getattr(api.state.search.embedder, "name", None),
-                "providers": [provider for provider, _ in api.state.router.providers] or ["local"],
-                "answer_provider": "gemini" if api.state.chat.answerer.gemini else "inventory"}
+                "providers": api.state.providers or ["local"],
+                "answer_provider": api.state.providers[0] if api.state.providers else "local"}
 
     @api.post("/sessions")
     def start(x_profile_token: OptionalToken = None):
@@ -212,24 +211,57 @@ def create_app(*, workbook=None, runtime=None, transport=None, answer_transport=
 
         async def stream():
             yield event("status", {"message": "Checking your request…", "request_id": str(payload.request_id)})
+            queue: asyncio.Queue = asyncio.Queue()
+
+            async def produce():
+                try:
+                    async for item in api.state.agent.stream(x_profile_token, session_id, str(payload.request_id),
+                                                             payload.message):
+                        await queue.put(item)
+                except Exception:
+                    LOG.exception("Chat processing failed for request %s", payload.request_id)
+                    await queue.put({"type": "error",
+                                     "message": "The assistant couldn’t complete that request. Please retry the same message.",
+                                     "status": 503, "code": "temporarily_unavailable"})
+                finally:
+                    await queue.put(None)
+
+            task = asyncio.create_task(produce())
             try:
-                result = await api.state.chat.process(x_profile_token, session_id, str(payload.request_id), payload.message)
-            except Problem as exc:
-                yield event("error", {"message": str(exc), "code": exc.code, "status": exc.status})
-                return
-            except Exception:
-                LOG.exception("Chat processing failed for request %s", payload.request_id)
-                yield event("error", {"message": "The assistant couldn’t complete that request. Please retry the same message.",
-                                      "code": "temporarily_unavailable", "status": 503})
-                return
-            if await request.is_disconnected():
-                return
-            if result["listings"]:
-                yield event("results", {"listings": result["listings"], "mode": result["mode"],
-                                        "answer_provider": result.get("answer_provider")})
-            for start in range(0, len(result["text"]), 36):
-                yield event("text", {"delta": result["text"][start:start + 36]})
-            yield event("done", result)
+                while True:
+                    try:
+                        item = await asyncio.wait_for(queue.get(), timeout=5)
+                    except TimeoutError:
+                        yield ": keep-alive\n\n"
+                        continue
+                    if item is None:
+                        break
+                    if await request.is_disconnected():
+                        task.cancel()
+                        return
+                    kind = item.get("type")
+                    if kind == "text":
+                        yield event("text", {"delta": item.get("text") or item.get("delta", "")})
+                    elif kind == "text_reset":
+                        yield event("text_reset", {})
+                    elif kind == "status":
+                        yield event("status", {"message": item.get("message", ""), "request_id": str(payload.request_id)})
+                    elif kind == "tool":
+                        yield event("tool", {key: item.get(key) for key in ("name", "phase", "duration_ms", "error")})
+                    elif kind == "listings":
+                        yield event("listings", {"listings": item.get("listings", []),
+                                                 "layout": item.get("layout", "cards")})
+                    elif kind == "choices":
+                        yield event("choices", {"choices": item.get("choices", [])})
+                    elif kind == "error":
+                        yield event("error", {"message": item.get("message", "The assistant is unavailable."),
+                                              "code": item.get("code"), "status": item.get("status", 503)})
+                        return
+                    elif kind == "done":
+                        yield event("done", item["turn"])
+            finally:
+                if not task.done():
+                    task.cancel()
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})

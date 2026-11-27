@@ -1,7 +1,5 @@
-import json
-from datetime import datetime
+﻿from datetime import datetime
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -215,25 +213,3 @@ def test_buyer_tasks_and_boundaries(buyer_client, message, verify):
     session, headers = start(buyer_client)
     assert verify(turn(buyer_client, session, headers, message))
     assert not saved(buyer_client, headers)
-
-
-def test_gemini_plan_cannot_drop_explicit_cap_or_authorize_write(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("EMBEDDINGS", "off")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-key")
-    outputs = iter((
-        {"intent": "shop", "shopping": {"action": "compare", "source": "search"}, "filters": {}},
-        {"intent": "save", "listing_ids": [4]},
-    ))
-
-    def transport(request):
-        data = next(outputs)
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(data)}]}}]})
-
-    with TestClient(buyer_app(tmp_path, transport=httpx.MockTransport(transport))) as client:
-        session, headers = start(client)
-        result = turn(client, session, headers, "Find the three cheapest cars under AED 50,000 and compare them")
-        assert result["provider"] == "gemini" and ids(result) == [20, 60, 12]
-        turn(client, session, headers, "Should I look at #12?")
-        assert saved(client, headers) == []

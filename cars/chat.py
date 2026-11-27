@@ -6,7 +6,7 @@ from functools import partial
 
 from pydantic import ValidationError
 
-from cars.evidence import fallback_text, identity, seller_notes
+from cars.evidence import identity, seller_notes
 from cars.intent import (AED_REPLY, FOREIGN_AMOUNT, Decision, amount, listing_references, local_decision,
                          named_comparison, shortlist_command, split_shortlist_step)
 from cars.inventory import public_text
@@ -18,7 +18,7 @@ from cars.viewings import Viewings, pending_viewing
 LOG = logging.getLogger("uvicorn.error")
 PAGE_SIZE = 6
 LEGACY_PAGE_SIZE = 3
-TEXT_ONLY = re.compile(r"\b(?:text only|just (?:text|words)|without (?:the )?cards|no cards)\b", re.I)
+TEXT_ONLY = re.compile(r"\b(?:text only|just (?:text|words)|(?:give|write|put|say) it (?:to me )?(?:in|as) (?:plain )?(?:text|words)|in (?:plain )?text|without (?:the )?cards|no cards|not? cards?)\b", re.I)
 
 
 def name(row):
@@ -90,9 +90,10 @@ def refine_filters(previous, incoming):
 
 
 class Chat:
-    def __init__(self, search, store, router, answerer):
+    """Deterministic, keyless demo agent. The LLM path never uses this class."""
+
+    def __init__(self, search, store, router):
         self.search, self.store, self.router = search, store, router
-        self.answerer = answerer
         self.viewings = Viewings(store, search, name, self.references)
         self.shopping = Shopping(search, store, name)
 
@@ -205,25 +206,48 @@ class Chat:
     async def with_prose(self, reply, message):
         rows, mode = reply["listings"], reply["mode"]
         if not rows or mode not in {"results", "compare", "evidence"}:
+            if TEXT_ONLY.search(message):
+                reply["presentation"] = "none"
             return
-        kind, display = {"results": ("search", "cards"), "compare": ("comparison", "comparison"),
-                         "evidence": ("evidence", "text")}[mode]
+        display = {"results": "cards", "compare": "comparison", "evidence": "none"}[mode]
         if TEXT_ONLY.search(message):
-            display = "text"
+            display = "none"
         reply.update(presentation=display, answer_provider="inventory")
-        summary = ({"total": reply["total"], "offset": reply["offset"], "shown": len(rows),
-                    "filters": {key: value for key, value in reply["filters"].items() if value}}
-                   if mode == "results" else None)
-        if generated := await self.answerer.write(message, rows, kind=kind, search_summary=summary):
-            reply["text"], reply["answer_tools"] = generated
-            reply["answer_provider"] = "gemini"
-        elif mode == "evidence":
-            reply["text"] = fallback_text(rows, message, feature_focus=True)
-        else:
-            reply["text"] += "\n\n" + fallback_text(rows[:3] if mode == "results" else rows, message)
         if mode == "evidence":
+            reply["text"] = self.local_evidence(rows, message)
             reply["sources"] = [{"id": row["id"], "label": identity(row), "text": note}
                                 for row in rows if (note := seller_notes(row))]
+
+    @staticmethod
+    def local_evidence(rows, message):
+        text = message.casefold()
+        lines = []
+        for row in rows:
+            notes = seller_notes(row)
+            features = [label for label, pattern in (
+                ("Apple CarPlay", r"\b(?:apple\s+)?car[ -]?play\b"), ("parking sensors", r"\bpark(?:ing)?[ -]+sensors?\b"),
+                ("reversing camera", r"\b(?:revers\w*|rear|back[ -]?up)\s+cameras?\b"),
+                ("cruise control", r"\bcruise control\b"), ("sunroof", r"\bsunroof\b"),
+                ("dual exhaust", r"\bdual exhaust\b"), ("keyless entry", r"\bkeyless (?:entry|open|start)\b"),
+                ("Bluetooth", r"\bbluetooth\b"), ("ABS", r"\babs\b"), ("climate control", r"\bclimate control\b"),
+                ("soft-top convertible", r"\bsoft[ -]top convertible\b"), ("fog lights", r"\bfog lights?\b"),
+            ) if re.search(pattern, notes, re.I)]
+            requested = [label for label, pattern in (
+                ("Apple CarPlay", r"\bcar[ -]?play\b"), ("parking sensors", r"\bpark(?:ing)?[ -]+sensors?\b"),
+                ("reversing camera", r"\brevers\w* cameras?\b")) if re.search(pattern, text)]
+            facts = []
+            if row["asking_price_aed"] is not None:
+                facts.append(f'AED {row["asking_price_aed"]:,}')
+            if row["mileage_km"] is not None:
+                facts.append(f'{row["mileage_km"]:,} km')
+            if features:
+                facts.append("seller mentions " + ", ".join(features))
+            line = f'**{identity(row)} (#{row["id"]})** — ' + ("; ".join(facts) or "limited seller details") + "."
+            missing = [label for label in requested if label not in features]
+            if missing:
+                line += " The description leaves these unstated: " + ", ".join(missing) + "."
+            lines.append(line)
+        return "\n".join(lines)
 
     def schedule(self, token, request_id, decision, message, state, profile, reply, operation, reference_day, db):
         self.viewings.apply(db, token, request_id, decision, message, state, reply, operation, reference_day)

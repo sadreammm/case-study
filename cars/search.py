@@ -58,8 +58,11 @@ class Filters(BaseModel):
     max_price_exclusive: bool = False
     max_mileage: int | None = Field(default=None, ge=0, le=10_000_000)
     managed_only: bool = False
-    body_style: Literal["suv", "sedan", "hatchback", "convertible"] | None = None
+    body_style: Literal["suv", "sedan", "hatchback", "convertible", "coupe", "pickup", "van"] | None = None
     exterior_colour: str | None = Field(default=None, pattern=r"^(black|white|red|blue|silver|grey|green|brown|beige|gold|orange|yellow|purple|burgundy)$")
+    fuel: Literal["petrol", "diesel", "hybrid", "electric"] | None = None
+    transmission: Literal["automatic", "manual"] | None = None
+    regional_spec: Literal["gcc", "us", "japanese", "european", "other"] | None = None
     required_features: list[Feature] = Field(default_factory=list, max_length=6)
     preference: str = Field(default="", max_length=500)
     sort: Literal["relevance", "price", "price_desc", "newest", "oldest", "mileage"] = "relevance"
@@ -87,6 +90,12 @@ class LocalEmbedder:
         return vectors / np.maximum(np.linalg.norm(vectors, axis=1, keepdims=True), 1e-9)
 
 
+def embedding_text(row):
+    summary = row.get("summary") or ""
+    features = ", ".join(row.get("features") or [])
+    return " ".join(part for part in (row["title"], summary, features) if part)[:1600]
+
+
 class Search:
     def __init__(self, database, version, embedder=None, cache_threshold=0.96):
         self.database = database
@@ -97,20 +106,21 @@ class Search:
         self.vectors = {}
         with closing(connect(database)) as db:
             catalog = [listing_payload(row) for row in db.execute("SELECT * FROM inventory ORDER BY id")]
-        self.terms = {row["id"]: tokens(search_text(row)) for row in catalog}
+        self.terms = {row["id"]: tokens(search_text(row) + " " + row.get("summary", "") + " " + " ".join(row.get("features", [])))
+                      for row in catalog}
         counts = Counter(token for terms in self.terms.values() for token in terms)
         self.idf = {token: math.log((len(catalog) + 1) / count) for token, count in counts.items()}
         self.makes = sorted({row["make"] for row in catalog}, key=lambda value: (-len(value), value))
         self.models = sorted({(row["make"], row["model"]) for row in catalog}, key=lambda item: (-len(item[1]), item))
         if embedder:
-            key = hashlib.sha256(f"{version}:{embedder.version}:search-text-v1".encode()).hexdigest()[:20]
+            key = hashlib.sha256(f"{version}:{embedder.version}:listing-summary-v2".encode()).hexdigest()[:20]
             target = Path(database).parent / f"vectors-{key}.npy"
             if target.exists():
                 matrix = np.load(target, allow_pickle=False)
                 if matrix.ndim != 2 or matrix.shape[0] != len(catalog) or not np.isfinite(matrix).all():
                     raise ValueError("Invalid embedding matrix")
             else:
-                matrix = embedder([search_text(row) for row in catalog])
+                matrix = embedder([embedding_text(row) for row in catalog])
                 with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
                     candidate = Path(handle.name)
                     np.save(handle, matrix, allow_pickle=False)
@@ -144,6 +154,9 @@ class Search:
             ("asking_price_aed", ">=", filters.min_price),
             ("asking_price_aed", "<" if filters.max_price_exclusive else "<=", filters.max_price),
             ("mileage_km", "<=", filters.max_mileage),
+            ("body_type", "=", filters.body_style), ("exterior_colour", "=", filters.exterior_colour),
+            ("fuel", "=", filters.fuel), ("transmission", "=", filters.transmission),
+            ("regional_spec", "=", filters.regional_spec),
         ):
             if value is not None:
                 where.append(f"{field} {operator} ?")
@@ -154,14 +167,19 @@ class Search:
                 "SELECT * FROM inventory" + clause + " ORDER BY id", args
             )]
         if filters.body_style:
-            rows = [row for row in rows if filters.body_style in {
-                match[1].casefold() for match in BODY_STYLE.finditer(search_text(row))
-            }]
+            rows = [row for row in rows if filters.body_style == row.get("body_type") or (
+                not row.get("body_type") and filters.body_style in {
+                    match[1].casefold() for match in BODY_STYLE.finditer(search_text(row))
+                })]
         if filters.required_features:
-            rows = [row for row in rows if all(mentions_feature(row["title"] + "\n" + row["description"], feature)
-                                               for feature in filters.required_features)]
+            rows = [row for row in rows if all(
+                feature.replace("_", " ") in {name.casefold() for name in row.get("features", [])}
+                or mentions_feature(row["title"] + "\n" + row["description"], feature)
+                for feature in filters.required_features
+            )]
         if filters.exterior_colour:
-            rows = [row for row in rows if row["evidence"].get("exterior_colour", {}).get("value") == filters.exterior_colour]
+            rows = [row for row in rows if (row.get("exterior_colour") or
+                                            row["evidence"].get("exterior_colour", {}).get("value")) == filters.exterior_colour]
         return rows
 
     def run(self, filters, *, limit=3, offset=0, semantic=True, use_cache=True):

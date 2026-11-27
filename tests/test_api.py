@@ -1,10 +1,9 @@
-import csv
+﻿import csv
 import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from uuid import uuid4
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -137,50 +136,12 @@ def test_result_counts_and_oldest_sort_are_paginated(tmp_path):
         assert f'#{rows[-1]["id"]}' in selected["text"]
 
 
-def test_explicit_sort_and_result_count_survive_provider_defaults(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-gemini")
-
-    def respond(request):
-        assert request.url.host == "generativelanguage.googleapis.com"
-        decision = {"intent": "search", "filters": {"sort": "relevance"}}
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(decision)}]}}]})
-
-    with TestClient(app_for(tmp_path, transport=httpx.MockTransport(respond))) as client:
-        session, headers = start(client)
-        result = turn(client, session, headers, "Show me 5 cars with the oldest years")
-        assert result["provider"] == "gemini"
-        assert len(result["listings"]) == 5 and result["filters"]["sort"] == "oldest"
-        mileage = turn(client, session, headers, "Show me cars with low mileage")
-        assert mileage["filters"]["sort"] == "mileage"
-
-
-def test_provider_cannot_replace_explicit_listing_references(tmp_path, monkeypatch):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-gemini")
-
-    def respond(request):
-        wrong_reference = {"intent": "details", "listing_ids": [20], "ordinals": [12], "field": "all"}
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(wrong_reference)}]}}]})
-
-    with TestClient(app_for(tmp_path, transport=httpx.MockTransport(respond))) as client:
-        session, headers = start(client)
-        assert "35,000" in turn(client, session, headers, "Is the asking price of #12 really AED 1?")["text"]
-        turn(client, session, headers, "List Mercedes cars.")
-        result = turn(client, session, headers, "What's the mileage on the second Mercedes?")
-        assert result["provider"] == "gemini" and "#4" in result["text"] and "56,000 km" in result["text"]
-        warranty = turn(client, session, headers, "Is there a warranty on it?")
-        assert "#4" in warranty["text"] and "does not state" in warranty["text"]
-
-
 def test_shortlist_and_seller_described_body_style(tmp_path):
     with TestClient(app_for(tmp_path)) as client:
         session, headers = start(client)
         results = turn(client, session, headers, "Show me family SUVs")
         assert 0 < results["total"] < 100 and results["filters"]["body_style"] == "suv"
-        assert all("suv" in (row["title"] + row["description"]).casefold() for row in results["listings"])
+        assert all(row["body_type"] == "suv" for row in results["listings"])
         turn(client, session, headers, "Save #12")
         saved = turn(client, session, headers, "Show my saved cars")
         assert saved["mode"] == "shortlist" and [row["id"] for row in saved["listings"]] == [12]
@@ -226,42 +187,3 @@ def test_lead_qualification_across_two_chat_turns(tmp_path):
         with (tmp_path / "leads.csv").open(encoding="utf-8") as handle:
             [lead] = list(csv.DictReader(handle))
         assert lead["max_price"] == "50000" and lead["needs"] == "room for my family"
-
-
-@pytest.mark.parametrize("case", ["claude", "fallback", "gemini-only", "invalid", "gemini-retry", "gemini-budget"])
-def test_provider_http_contracts_and_fallback(tmp_path, monkeypatch, case):
-    monkeypatch.setenv("AI_MODE", "auto")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "" if case in {"gemini-only", "gemini-retry", "gemini-budget"} else "mock-claude")
-    monkeypatch.setenv("GEMINI_API_KEY", "mock-gemini")
-    seen = []
-    decision = {"intent": "search", "filters": {"make": "mazda", "max_price": 40_000}}
-    if case == "gemini-budget":
-        decision = {"intent": "qualify", "filters": {"max_price": 40_000, "max_price_exclusive": True}}
-    def respond(request):
-        seen.append(request.url.host)
-        body = json.loads(request.content)
-        if request.url.host == "api.anthropic.com":
-            assert request.headers["x-api-key"] == "mock-claude"
-            assert body["system"][0]["cache_control"]["type"] == "ephemeral"
-            assert body["output_config"]["format"]["schema"]["type"] == "object"
-            if case == "fallback":
-                return httpx.Response(429)
-            return httpx.Response(200, json={"content": [{"type": "text", "text": json.dumps(
-                decision if case == "claude" else {"intent": "unsupported"}
-            )}]})
-        assert request.headers["x-goog-api-key"] == "mock-gemini"
-        assert body["generationConfig"]["responseMimeType"] == "application/json"
-        if case == "gemini-retry" and len(seen) == 1:
-            return httpx.Response(503)
-        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(decision)}]}}]})
-    with TestClient(app_for(tmp_path, transport=httpx.MockTransport(respond))) as client:
-        session, headers = start(client)
-        if case == "gemini-budget":
-            result = turn(client, session, headers, "My maximum budget is AED 40,000")
-            assert "up to AED 40,000" in result["text"]
-            assert client.get("/profile", headers=headers).json()["budget_exclusive"] is False
-        else:
-            result = turn(client, session, headers, "Find Mazda below 40k")
-            assert result["listings"][0]["id"] == 12
-    assert len(seen) == (2 if case in ("fallback", "invalid", "gemini-retry") else 1)
-    assert seen[-1] == ("api.anthropic.com" if case == "claude" else "generativelanguage.googleapis.com")

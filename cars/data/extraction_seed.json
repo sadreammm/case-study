@@ -1,0 +1,4788 @@
+{
+ "workbook": "94a97f84aa742ec8ed526bb1",
+ "schema_version": 3,
+ "listings": {
+  "1": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "silver",
+    "quote": "silver"
+   },
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "Explorer"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2013 Ford Explorer finished in a silver exterior color with GCC specifications."
+  },
+  "2": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.0T",
+    "quote": "2.0T"
+   },
+   "cylinders": null,
+   "regional_spec": {
+    "value": "us",
+    "quote": "USA"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2019 Mercedes C 300 with an AMG spec and a 2.0T engine. It features a USA regional specification."
+  },
+  "3": {
+   "asking_price_aed": {
+    "value": 119750,
+    "quote": "AED 119,750.00 in cash"
+   },
+   "monthly_instalment_aed": {
+    "value": 2111,
+    "quote": "AED 2,111.00 monthly"
+   },
+   "mileage_km": {
+    "value": 68000,
+    "quote": "68,000 km"
+   },
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "beige",
+    "quote": "beige interior"
+   },
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "8-speed automatic (AT)"
+   },
+   "engine": {
+    "value": "2.0 L",
+    "quote": "2.0 L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "I4"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "GCC warranty"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Impeccably maintained and in good condition",
+    "quote": "Impeccably maintained and in good condition"
+   },
+   "features": [
+    {
+     "name": "Rim size 16",
+     "quote": "Rim size 16″"
+    },
+    {
+     "name": "Beige interior",
+     "quote": "Beige interior"
+    }
+   ],
+   "summary": "This 2018 Land Rover Range Rover Velar R-Dynamic SE features a 2.0-liter I4 engine and an automatic AWD transmission. It has traveled 68,000 km, possesses GCC specifications, and includes a GCC warranty in good condition."
+  },
+  "4": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 56000,
+    "quote": "56,000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "coupe",
+    "quote": "COUPE"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPANESE SPECS"
+   },
+   "accident_history": {
+    "value": false,
+    "quote": "No Accident"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Clean Title Scratch Less Car Fresh Import No Paint No Accident",
+    "quote": "Clean Title Scratch Less Car Fresh Import No Paint No Accident"
+   },
+   "features": [
+    {
+     "name": "Lane assist",
+     "quote": "Lane assist"
+    },
+    {
+     "name": "Radar",
+     "quote": "Radar"
+    },
+    {
+     "name": "Adaptive Cruise Control",
+     "quote": "Adaptive Cruise Control"
+    },
+    {
+     "name": "Heads Up Display",
+     "quote": "Heads Up Display"
+    },
+    {
+     "name": "Auto park",
+     "quote": "Auto park"
+    },
+    {
+     "name": "360 ° Camera",
+     "quote": "360 ° Camera"
+    },
+    {
+     "name": "Sunroof",
+     "quote": "Sunroof"
+    },
+    {
+     "name": "AMG Rims",
+     "quote": "AMG Rims"
+    },
+    {
+     "name": "Brumester Surround Sound System",
+     "quote": "Brumester Surround Sound System"
+    }
+   ],
+   "summary": "This is a 2019 Mercedes E 450 Coupe with Japanese specs and 56,000 KM on the odometer. It is a fresh import with no paint and no accidents, featuring lane assist, radar, adaptive cruise control, heads up display, auto park, a 360-degree camera, sunroof, AMG rims, and a Burmester surround sound system."
+  },
+  "5": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 48000,
+    "quote": "48000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Red / black interior"
+   },
+   "body_type": {
+    "value": "coupe",
+    "quote": "COUPE"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "4.0 biturbo",
+    "quote": "4.0 biturbo"
+   },
+   "cylinders": {
+    "value": 8,
+    "quote": "V8"
+   },
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPANESE SPECS"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Panoramic sunroof",
+     "quote": "Panoramic sunroof"
+    },
+    {
+     "name": "Lane assist",
+     "quote": "Lane assist"
+    },
+    {
+     "name": "Adaptive cruise control",
+     "quote": "Adaptive cruise control"
+    },
+    {
+     "name": "Radar",
+     "quote": "Radar"
+    },
+    {
+     "name": "Paddle shifter",
+     "quote": "Paddle shifter"
+    },
+    {
+     "name": "Ambient light",
+     "quote": "Ambient light"
+    },
+    {
+     "name": "Brumester surround sound system",
+     "quote": "Brumester surround sound system"
+    }
+   ],
+   "summary": "This 2017 Mercedes C 63 Coupe AMG features Japanese specs and has a low mileage of 48,000 km. It is powered by a V8 4.0 biturbo engine and comes with a red and black interior, panoramic sunroof, adaptive cruise control, and other modern features."
+  },
+  "6": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 120000,
+    "quote": "120,000 km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "1.5L",
+    "quote": "1.5L"
+   },
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "in good condition",
+    "quote": "in good condition"
+   },
+   "features": [
+    {
+     "name": "keyless open",
+     "quote": "keyless open"
+    },
+    {
+     "name": "keyless start",
+     "quote": "keyless start"
+    },
+    {
+     "name": "parking sensor",
+     "quote": "parking sensor"
+    },
+    {
+     "name": "Bluetooth",
+     "quote": "Bluetooth"
+    },
+    {
+     "name": "panoramic roof",
+     "quote": "panoramic roof"
+    }
+   ],
+   "summary": "This is a 2018 Mini Cooper with a 1.5L engine and GCC specifications, showing 120,000 km on the odometer. It is described as being in good condition and comes equipped with features such as keyless open, keyless start, parking sensors, Bluetooth, and a panoramic roof."
+  },
+  "7": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Visit our showroom"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This listing is for a 2024 BRABUS P900 ROCKET, described as the last unit of production and one of only ten made. The vehicle is offered by a showroom specializing in luxury and exotic motorcars."
+  },
+  "8": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": "full",
+    "quote": "all services done on time"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "private",
+    "quote": "Am the second owner"
+   },
+   "condition_summary": {
+    "value": "mechanically in great condition",
+    "quote": "mechanically in great condition"
+   },
+   "features": [
+    {
+     "name": "fully loaded with all options",
+     "quote": "fully loaded with all the options"
+    }
+   ],
+   "summary": "This is a 2016 Porsche Cayenne GTS featuring GCC specifications and offered by its second owner. The vehicle is stated to be fully loaded with all options and has all its services done on time. Mechanically, the car is reported to be in great condition."
+  },
+  "9": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "EXCELLENT CONDITION",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "FULLY LOADED",
+     "quote": "FULLY LOADED"
+    }
+   ],
+   "summary": "This is a 2022 Bentley Bentayga featuring a full Mansory body kit. It is described as being fully loaded and in excellent condition."
+  },
+  "10": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 42000,
+    "quote": "42,000KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "showroom"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This 2017 Rolls Royce Dawn has covered 42,000 kilometers and features GCC specifications. It is offered by a dealer."
+  },
+  "11": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": {
+    "value": "no accidents",
+    "quote": "Accident free"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "The vehicle is in excellent condition.",
+    "quote": "excellent condition"
+   },
+   "features": [],
+   "summary": "This is a 2016 Nissan Altima SV mid option with GCC specifications. The seller states that the car is accident free and in excellent condition."
+  },
+  "12": {
+   "asking_price_aed": {
+    "value": 35000,
+    "quote": "35000 AED"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "1.6 ltr",
+    "quote": "1.6 ltr"
+   },
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specification"
+   },
+   "accident_history": {
+    "value": "none",
+    "quote": "100% Accident Free"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Car is in perfect electrical and mechanical condition with a scratchless exterior and extra clean interior.",
+    "quote": "Scratch less exterior Model, 1.6 ltr engine less fuel Consumption car is for sale 100% Accident Free In Perfect Condition (Electrical and Mechanical)"
+   },
+   "features": [
+    {
+     "name": "Cruise Control",
+     "quote": "Cruise Control"
+    },
+    {
+     "name": "Bluetooth Systems",
+     "quote": "Bluetooth Systems"
+    },
+    {
+     "name": "ABS Brake Systems",
+     "quote": "ABS Brake Systems"
+    },
+    {
+     "name": "Parking Sensors",
+     "quote": "Parking Sensors"
+    },
+    {
+     "name": "Keyless Entry",
+     "quote": "Keyless Entry"
+    },
+    {
+     "name": "USB Port",
+     "quote": "USB Pot"
+    },
+    {
+     "name": "Audio Aux In",
+     "quote": "Audio Aux In"
+    },
+    {
+     "name": "Fully Automatic Power Mirror",
+     "quote": "Fully Automatic Power Mirror"
+    },
+    {
+     "name": "Power Windows",
+     "quote": "Power Windows"
+    },
+    {
+     "name": "Power Steering",
+     "quote": "Power Steering"
+    },
+    {
+     "name": "Central Lock Systems",
+     "quote": "Central Lock Systems"
+    }
+   ],
+   "summary": "This 2019 Mazda 3 is a single-hand driven GCC specification model equipped with a 1.6-litre engine. It features a scratchless exterior, an extra clean interior, and is reported to be 100% accident-free with perfect electrical and mechanical condition."
+  },
+  "13": {
+   "asking_price_aed": {
+    "value": 54500,
+    "quote": "AED 54,500"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 111000,
+    "quote": "111,000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": {
+    "value": "6 speed automatic",
+    "quote": "6 Speed Automatic"
+   },
+   "engine": {
+    "value": "1.8TC",
+    "quote": "1.8TC"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "V4 1.8TC"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": "Partial Agency Maintained",
+    "quote": "Partial Agency Maintained"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Ready2Ride Motors – Dubai Investment Park"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Xenon Headlights",
+     "quote": "Xenon Headlights"
+    },
+    {
+     "name": "Navigation",
+     "quote": "Navigation"
+    },
+    {
+     "name": "Rear camera",
+     "quote": "Rear camera"
+    },
+    {
+     "name": "Electric sunroof",
+     "quote": "Electric sunroof"
+    },
+    {
+     "name": "Alcantara Recaro seats",
+     "quote": "Alcantara Recaro seats"
+    },
+    {
+     "name": "Parking sensors",
+     "quote": "Parking sensors"
+    },
+    {
+     "name": "Bose sound system",
+     "quote": "Bose sound system"
+    },
+    {
+     "name": "Blind spot indicators",
+     "quote": "Blind spot indicators"
+    }
+   ],
+   "summary": "This is a 2020 Renault Megane RS with a 1.8TC engine and a 6-speed automatic transmission. It features GCC specs, 111,000 km on the odometer, and a partial agency-maintained service history."
+  },
+  "14": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Multi brand dealer"
+   },
+   "condition_summary": {
+    "value": "EXCELLENT CONDITION",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "19-inch black wheels",
+     "quote": "19-inch black wheels"
+    },
+    {
+     "name": "Blind-spot monitoring",
+     "quote": "Blind-spot monitoring"
+    },
+    {
+     "name": "Five surround cameras",
+     "quote": "Five surround cameras"
+    },
+    {
+     "name": "Self-parking system",
+     "quote": "Self-parking system"
+    },
+    {
+     "name": "Panoramic roof",
+     "quote": "Panoramic roof"
+    },
+    {
+     "name": "Power-operated rear trunk",
+     "quote": "Power-operated rear trunk"
+    },
+    {
+     "name": "Digital light projector",
+     "quote": "Digital light projector"
+    },
+    {
+     "name": "64-color interactive lighting",
+     "quote": "64-color interactive lighting"
+    },
+    {
+     "name": "Electrically-controlled seats with memory",
+     "quote": "Electrically-controlled seats with memory"
+    },
+    {
+     "name": "Digital gauge with customizable display",
+     "quote": "Digital gauge with customizable display"
+    },
+    {
+     "name": "Various driving modes",
+     "quote": "Various driving modes"
+    },
+    {
+     "name": "Heated front seats",
+     "quote": "Heated front seats"
+    },
+    {
+     "name": "Navigation system",
+     "quote": "Navigation system"
+    },
+    {
+     "name": "Apple Carplay",
+     "quote": "Apple Carplay"
+    },
+    {
+     "name": "Android Auto",
+     "quote": "Android Auto"
+    },
+    {
+     "name": "Wireless phone charger",
+     "quote": "Wireless phone charger"
+    },
+    {
+     "name": "Steering wheel control",
+     "quote": "Steering wheel control"
+    },
+    {
+     "name": "Dedicated areas for child seat installation",
+     "quote": "Dedicated areas for child seat installation"
+    },
+    {
+     "name": "Smart Entry",
+     "quote": "Smart Entry"
+    }
+   ],
+   "summary": "This is a 2020 Mercedes Benz C 200 with GCC regional specifications listed in excellent condition. It comes equipped with numerous features including a panoramic roof, digital light projector, and surround cameras."
+  },
+  "15": {
+   "asking_price_aed": {
+    "value": 1349999,
+    "quote": "1,349,999 AED"
+   },
+   "monthly_instalment_aed": {
+    "value": 25683,
+    "quote": "25,683 AED per Month"
+   },
+   "mileage_km": {
+    "value": 18845,
+    "quote": "18,845 (kms)"
+   },
+   "exterior_colour": {
+    "value": "black",
+    "quote": "Black"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black and orange"
+   },
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": {
+    "value": 12,
+    "quote": "W12"
+   },
+   "regional_spec": {
+    "value": "other",
+    "quote": "Other"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "WARRANTY AVAILABLE"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "The Car Superstore"
+   },
+   "condition_summary": {
+    "value": "IMMACULATE CAR",
+    "quote": "IMMACULATE CAR"
+   },
+   "features": [
+    {
+     "name": "carbon fiber",
+     "quote": "carbon fiber"
+    },
+    {
+     "name": "Mansory Alloys",
+     "quote": "Mansory Alloys"
+    },
+    {
+     "name": "360 Camera",
+     "quote": "360 Camera"
+    },
+    {
+     "name": "Front and Rear Sensors",
+     "quote": "Front and Rear Sensors"
+    },
+    {
+     "name": "Navigation",
+     "quote": "Navigation"
+    },
+    {
+     "name": "Electric Seats",
+     "quote": "Electric Seats"
+    },
+    {
+     "name": "Memory Seats",
+     "quote": "Memory Seats"
+    },
+    {
+     "name": "Burmester Sound",
+     "quote": "Burmester Sound"
+    },
+    {
+     "name": "Cruise Control",
+     "quote": "Cruise Control"
+    },
+    {
+     "name": "Speed Limiter",
+     "quote": "Speed Limiter"
+    },
+    {
+     "name": "Android Auto",
+     "quote": "Android Auto"
+    },
+    {
+     "name": "Apple CarPlay",
+     "quote": "Apple CarPlay"
+    },
+    {
+     "name": "DRL",
+     "quote": "DRL"
+    },
+    {
+     "name": "Digital Dash",
+     "quote": "Digital Dash"
+    },
+    {
+     "name": "Lane Assist",
+     "quote": "Lane Assist"
+    },
+    {
+     "name": "Ambient Lighting",
+     "quote": "Ambient Lighting"
+    },
+    {
+     "name": "Ventilated Seats",
+     "quote": "Ventilated Seats"
+    }
+   ],
+   "summary": "This is a 2020 Rolls Royce Cullinan with a Mansory kit and a black exterior paired with a black and orange interior. It has a W12 engine and has covered 18,845 km. The vehicle is equipped with numerous features including carbon fiber elements, Mansory alloys, a 360 camera, and ventilated seats."
+  },
+  "16": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "red",
+    "quote": "red color"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC calen car"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2009 Mitsubishi Pajero finished in a red exterior colour. It features GCC specifications."
+  },
+  "17": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "GTC"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "8 Speed Dual Clutch Transmission"
+   },
+   "engine": {
+    "value": "4.0L",
+    "quote": "4.0L V8 Twin Turbo"
+   },
+   "cylinders": {
+    "value": 8,
+    "quote": "V8"
+   },
+   "regional_spec": {
+    "value": "european",
+    "quote": "European"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Multi brand dealer"
+   },
+   "condition_summary": {
+    "value": "EXCELLENT CONDITION",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "Active All-Wheel Drive",
+     "quote": "Active All-Wheel Drive"
+    },
+    {
+     "name": "Bentley Rotating Display",
+     "quote": "Bentley Rotating Display"
+    },
+    {
+     "name": "Welcome Lighting",
+     "quote": "Welcome Lighting"
+    },
+    {
+     "name": "Ambient Lighting",
+     "quote": "Ambient Lighting"
+    },
+    {
+     "name": "LED Matrix Headlamps",
+     "quote": "LED Matrix Headlamps"
+    },
+    {
+     "name": "Remote Controlled Garage Door Opener",
+     "quote": "Remote Controlled Garage Door Opener"
+    },
+    {
+     "name": "Premium Audio System",
+     "quote": "Naim for Bentley - PREMIUM AUDIO SYSTEM"
+    },
+    {
+     "name": "Apple Car Play",
+     "quote": "Apple Car Play"
+    },
+    {
+     "name": "Head Up Display",
+     "quote": "Head Up Display"
+    },
+    {
+     "name": "Night Vision",
+     "quote": "Night Vision"
+    },
+    {
+     "name": "Active Cruise Control",
+     "quote": "Active Cruise Control"
+    },
+    {
+     "name": "Lane Assist",
+     "quote": "Lane Assist"
+    },
+    {
+     "name": "Lane Departure",
+     "quote": "Lane Departure"
+    },
+    {
+     "name": "Front Seat Ventilation and Massage Function",
+     "quote": "Ventilation and Massage Function"
+    }
+   ],
+   "summary": "This 2020 Bentley Continental GTC is a luxury convertible featuring a 4.0L V8 twin-turbo engine paired with an 8-speed dual-clutch transmission and European specifications. It comes equipped with extensive options including a Naim premium audio system, touring specification features, and the Mulliner driving specification. The vehicle is offered by a multi-brand dealer and is stated to be in excellent condition."
+  },
+  "18": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "-GCC"
+   },
+   "accident_history": {
+    "value": "none",
+    "quote": "-No Accident"
+   },
+   "service_history": {
+    "value": "full",
+    "quote": "-Full services history"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Kindly visit to our showroom for more details."
+   },
+   "condition_summary": {
+    "value": "New condition",
+    "quote": "Infinite Q50 2016 (New condition)"
+   },
+   "features": [
+    {
+     "name": "Full Option",
+     "quote": "-Full Option"
+    }
+   ],
+   "summary": "This is a 2016 Infinite Q50 offered in new condition with GCC specs and a full service history. The vehicle has no reported accidents or paint issues, features new tyres, and has no mechanical problems."
+  },
+  "19": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 93000,
+    "quote": "93,000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "8 سرعات القير الأوتوماتيكي"
+   },
+   "engine": {
+    "value": "2.0 L",
+    "quote": "2.0 L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "4"
+   },
+   "regional_spec": {
+    "value": "other",
+    "quote": "KOREA"
+   },
+   "accident_history": {
+    "value": "free accident",
+    "quote": "Free Accident"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "السيارة نظيفة",
+    "quote": "السيارة نظيفة"
+   },
+   "features": [
+    {
+     "name": "Panoramic roof",
+     "quote": "Panoramic roof"
+    },
+    {
+     "name": "4 driving modes",
+     "quote": "4 وضعيات قيادة"
+    },
+    {
+     "name": "Keyless entry",
+     "quote": "نظام الدخول الذكي"
+    },
+    {
+     "name": "Automatic driving system",
+     "quote": "نظام القيادة الآلي"
+    },
+    {
+     "name": "Emergency braking system",
+     "quote": "نظام الفرامل المفاجئ"
+    },
+    {
+     "name": "Lane departure warning system",
+     "quote": "نظام تنبيه عند الخروج عن المسار"
+    },
+    {
+     "name": "Lane keeping system",
+     "quote": "نظام المحافظة على المسار"
+    },
+    {
+     "name": "Rear camera",
+     "quote": "كاميرا خلفية"
+    },
+    {
+     "name": "Electric seats",
+     "quote": "المقاعد متحركة كهربائياً"
+    },
+    {
+     "name": "Wireless phone charger",
+     "quote": "شاحن تلفون وايرلس"
+    },
+    {
+     "name": "Blind spot system",
+     "quote": "نظام النقطة العمياء"
+    },
+    {
+     "name": "Panoramic roof",
+     "quote": "سقف بانوراما"
+    },
+    {
+     "name": "Navigation",
+     "quote": "Navigation"
+    },
+    {
+     "name": "Seat cooling and heating",
+     "quote": "تبريد وتسخين في المراتب"
+    },
+    {
+     "name": "Cruise control",
+     "quote": "مثبت سرعة"
+    },
+    {
+     "name": "Front and rear sensors",
+     "quote": "حساسات أمامية وخلفية"
+    },
+    {
+     "name": "Push button ignition",
+     "quote": "بصمة تشغيل"
+    },
+    {
+     "name": "Keyless entry",
+     "quote": "بصمة دخول"
+    },
+    {
+     "name": "LED headlights",
+     "quote": "أضواء أمامية LED"
+    },
+    {
+     "name": "Tyre pressure monitoring system",
+     "quote": "نظام مراقبة ضغط الإطارات"
+    },
+    {
+     "name": "Seat memory system",
+     "quote": "نظام الذاكرة لحفظ وضعيات المقعد"
+    },
+    {
+     "name": "Advanced smartphone connectivity system",
+     "quote": "نظام متطور لتوصيل الهاتف الذكي"
+    },
+    {
+     "name": "Apple CarPlay / Android Auto",
+     "quote": "آبل كار بلاي/آندرويد أوتو"
+    },
+    {
+     "name": "Start-stop system",
+     "quote": "خاصية إغلاق المحرك عند التوقف لفترات قصيرة"
+    }
+   ],
+   "summary": "This 2018 BMW X1 xDrive 20d features a 2.0-liter 4-cylinder engine paired with an automatic transmission and has covered 93,000 km. It is equipped with Korean specs, original paint, and has no reported accidents. The vehicle comes in a clean condition with full options including a panoramic roof, leather heating and cooling, and numerous driver assistance systems."
+  },
+  "20": {
+   "asking_price_aed": {
+    "value": 21500,
+    "quote": "AED 21,500/-"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 164000,
+    "quote": "164,000 kms"
+   },
+   "exterior_colour": {
+    "value": "silver",
+    "quote": "Silver"
+   },
+   "interior_colour": {
+    "value": null,
+    "quote": "Fabric interior"
+   },
+   "body_type": {
+    "value": "convertible",
+    "quote": "SOFT TOP CONVERTIBLE"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "Tiptronic Gears"
+   },
+   "engine": {
+    "value": "3.7L",
+    "quote": "3.7L"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "6 Cylinders"
+   },
+   "regional_spec": {
+    "value": "us",
+    "quote": "American Specifications"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "IN VERY EXCELLENT CONDITION",
+    "quote": "IN VERY EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "Climate control",
+     "quote": "Climate control"
+    },
+    {
+     "name": "Cruise Control",
+     "quote": "Cruise Control"
+    },
+    {
+     "name": "Bluetooth System",
+     "quote": "Bluetooth System"
+    },
+    {
+     "name": "Keyless Entry",
+     "quote": "Keyless Entry"
+    },
+    {
+     "name": "Rear Parking Sensors",
+     "quote": "Rear Parking Sensors"
+    },
+    {
+     "name": "Fog Lights",
+     "quote": "Fog Lights"
+    },
+    {
+     "name": "Dual Exhaust",
+     "quote": "Dual Exhaust"
+    }
+   ],
+   "summary": "This 2014 Ford Mustang convertible features a 3.7L 6-cylinder engine with American specifications and has covered 164,000 kms. It comes in a silver exterior finish with fabric interior and is stated to be in very excellent condition."
+  },
+  "21": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 142774,
+    "quote": "142,774 km"
+   },
+   "exterior_colour": {
+    "value": "black",
+    "quote": "Black Exterior"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": {
+    "value": "petrol",
+    "quote": "Petrol"
+   },
+   "transmission": {
+    "value": "automatic",
+    "quote": "Fully Automatic"
+   },
+   "engine": {
+    "value": "3.7L",
+    "quote": "3.7L"
+   },
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "Japan Import"
+   },
+   "accident_history": {
+    "value": "accident-free",
+    "quote": "accident-free"
+   },
+   "service_history": {
+    "value": "well-maintained",
+    "quote": "Well-Maintained"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Both interior and exterior in excellent condition",
+    "quote": "Both interior and exterior in excellent condition"
+   },
+   "features": [
+    {
+     "name": "Climate Control",
+     "quote": "Climate Control"
+    },
+    {
+     "name": "Fog Lamps",
+     "quote": "Fog Lamps"
+    }
+   ],
+   "summary": "This is a 2011 Lincoln MKX SUV featuring a 3.7-litre petrol engine and a fully automatic transmission, imported from Japan with 142,774 km on the odometer. It has a black exterior and interior, and is described as being well-maintained and accident-free. Equipment includes climate control and fog lamps."
+  },
+  "22": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": {
+    "value": true,
+    "quote": "CERTIFIED HISTORY AND MILEAGE"
+   },
+   "warranty": {
+    "value": true,
+    "quote": "2 YEAR WARRANTY UNLIMITED KM"
+   },
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "2 YEAR SERVICE CONTRACT (16000 Km or 1 year, whichever comes first)"
+   },
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "roadside assistance",
+     "quote": "12 MONTHS OF ROADSIDE ASSISTANCE"
+    }
+   ],
+   "summary": "This certified pre-owned vehicle comes with a two-year unlimited kilometre warranty and a two-year service contract. It includes a certified history and mileage, genuine parts, a multi-point check, completed servicing, 12 months of roadside assistance, and complementary registration."
+  },
+  "23": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "white",
+    "quote": "باللهوم الأبيض"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.5 L",
+    "quote": "2.5 L"
+   },
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "The car does not need any maintenance or repair.",
+    "quote": "لاتحتاج إلى اي صيانة ولا اصلاح"
+   },
+   "features": [
+    {
+     "name": "AWD",
+     "quote": "AWD"
+    }
+   ],
+   "summary": "This is a white Nissan X-Trail featuring a 2.5 L engine and AWD capability. The vehicle is reported to need no maintenance or repairs. In-house installment options are available without involving a bank."
+  },
+  "24": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "gcc"
+   },
+   "accident_history": {
+    "value": "no accident",
+    "quote": "no have any accident"
+   },
+   "service_history": {
+    "value": "full agency service",
+    "quote": "full agency service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "perfect condition",
+    "quote": "perfect condition"
+   },
+   "features": [
+    {
+     "name": "full option",
+     "quote": "full option"
+    }
+   ],
+   "summary": "This is a 2013 Bentley Continental Flying Spur Speed with GCC specifications and very low mileage. It has had a single owner, comes with two keys, and features full agency service history. The vehicle is described as being in perfect condition with original paint and no accident history."
+  },
+  "25": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "X6M"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "4.4L",
+    "quote": "4.4L"
+   },
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": {
+    "value": "accident free",
+    "quote": "ACCIDENT FREE"
+   },
+   "service_history": {
+    "value": "full agency service",
+    "quote": "full agency service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Apple CarPlay",
+     "quote": "CARPLAY"
+    },
+    {
+     "name": "Touch screen",
+     "quote": "touch screen"
+    },
+    {
+     "name": "360 cameras",
+     "quote": "5 cameras"
+    },
+    {
+     "name": "Lane departure assistant",
+     "quote": "lane departure assistant"
+    },
+    {
+     "name": "Radar",
+     "quote": "radar"
+    },
+    {
+     "name": "Anti collision system",
+     "quote": "Anti collision system"
+    },
+    {
+     "name": "Adaptive cruise control",
+     "quote": "Adaptive cruise control"
+    },
+    {
+     "name": "Moving object detection system",
+     "quote": "Moving object detection system"
+    }
+   ],
+   "summary": "This is a 2018 BMW X6M featuring a 4.4L engine with 567 horsepower and top-of-the-range fully loaded specifications. It is accident-free with original paint and a full agency service history, including a recent major service at AGMC."
+  },
+  "26": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "other",
+    "quote": "korea specs"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "السيارة بحالة ممتازة",
+    "quote": "السيارة بحالة ممتازة"
+   },
+   "features": [
+    {
+     "name": "الستارة",
+     "quote": "ستارة"
+    },
+    {
+     "name": "رادار",
+     "quote": "رادار"
+    },
+    {
+     "name": "النقطة العمياء",
+     "quote": "النقطة العمياء"
+    },
+    {
+     "name": "كراسي مساج",
+     "quote": "كراسي مساج"
+    },
+    {
+     "name": "كراسي تبريد وتسخين",
+     "quote": "كراسي تبريد وتسخين"
+    },
+    {
+     "name": "نظام مساعدة السائق",
+     "quote": "نظام مساعدة السائق"
+    },
+    {
+     "name": "كاميرا 360",
+     "quote": "كاميرا 360"
+    },
+    {
+     "name": "حساسات",
+     "quote": "حساسات"
+    },
+    {
+     "name": "بروجكتر",
+     "quote": "بروجكتر"
+    },
+    {
+     "name": "64 لون داخلية",
+     "quote": "64 لون داخلية"
+    }
+   ],
+   "summary": "This 2022 Lincoln Aviator luxury SUV comes with Korean specs and is reported to be in excellent condition. It features advanced amenities including massage seats, heated and cooled seats, 360-degree camera, radar, blind spot monitoring, and a head-up display."
+  },
+  "27": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 75500,
+    "quote": "75500 km"
+   },
+   "exterior_colour": {
+    "value": "silver",
+    "quote": "Silver exterior"
+   },
+   "interior_colour": {
+    "value": "red",
+    "quote": "Red Leather Interior"
+   },
+   "body_type": {
+    "value": "coupe",
+    "quote": "Coupe"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.0T",
+    "quote": "2.0T"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "4 Cylinder"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specs"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": "full",
+    "quote": "Full Service History"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Our showroom is open all week long from 9.00am to 8.00pm Oasis Cars"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Leather Interior",
+     "quote": "Red Leather Interior"
+    }
+   ],
+   "summary": "This is a 2019 Mercedes GLC 250 Coupe featuring GCC specifications and a mileage of 75,500 km. It is equipped with a 2.0T 4-cylinder engine, a silver exterior, and a red leather interior. The vehicle comes with a full service history."
+  },
+  "28": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 0,
+    "quote": "0km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Perfect inside and outside",
+    "quote": "Perfect inside and outside"
+   },
+   "features": [],
+   "summary": "This is a 2025 Hyundai Tucson with 0km mileage. The vehicle is described as being perfect inside and outside."
+  },
+  "29": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": {
+    "value": 1099,
+    "quote": "From 1099 Pm."
+   },
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Free Manufacturer Warranty"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "SWAIDAN MOTORS AL NABOODAH"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This vehicle is available with monthly installments starting from 1099 AED. It includes a free manufacturer warranty and is offered by a dealer."
+  },
+  "30": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Starlight headliner",
+     "quote": "STARLIGHT"
+    },
+    {
+     "name": "Two-tone interior",
+     "quote": "TWO TONE INTERIOR"
+    },
+    {
+     "name": "Wood trim interior",
+     "quote": "WOOD TRIM INTERIOR"
+    }
+   ],
+   "summary": "This vehicle features a starlight headliner, a two-tone interior, and a wood trim interior. The seller highlights its low mileage status."
+  },
+  "31": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "The car is in very good condition.",
+    "quote": "بحالة ممتازة جدا"
+   },
+   "features": [],
+   "summary": "This is a 2016 Jaguar XE with GCC specifications. The seller states that the vehicle is in very good condition."
+  },
+  "32": {
+   "asking_price_aed": {
+    "value": 70000,
+    "quote": "Option 3 - AED 70,000 cash And First Installment After 3 Month."
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 100271,
+    "quote": "100,271 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.0L",
+    "quote": "2.0L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "V4"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty : 3rd Party (3 Years)"
+   },
+   "warranty_end": {
+    "value": "2027",
+    "quote": "Warranty Till 2027"
+   },
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom NO: #10 , #41 , #146 And #245"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2019 Jaguar F-Pace 25T AWD with GCC specifications and an odometer reading of 100,271 km. It features a 2.0L V4 engine and comes with a 3-year third-party warranty valid until 2027. The asking price is AED 70,000, with flexible monthly payment options starting from AED 1,400."
+  },
+  "33": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Brandnew condition",
+    "quote": "Brandnew condition"
+   },
+   "features": [
+    {
+     "name": "Fully loaded",
+     "quote": "Fully loaded"
+    }
+   ],
+   "summary": "This is a Mercedes-Benz C300 described as being in brand new condition. It is a pre-owned vehicle that is fully loaded."
+  },
+  "34": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 4000,
+    "quote": "ONLY 4,000 KM DONE"
+   },
+   "exterior_colour": {
+    "value": "silver",
+    "quote": "SILVER Color"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "Fully Automatic"
+   },
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "Japanese Imported cars"
+   },
+   "accident_history": {
+    "value": "No accident",
+    "quote": "No Accident"
+   },
+   "service_history": {
+    "value": "Well Maintained",
+    "quote": "Well Maintained"
+   },
+   "warranty": {
+    "value": true,
+    "quote": "Guarantee"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Show Room Number 345 Dubai Auto Zone Ras Al Khor Dubai."
+   },
+   "condition_summary": {
+    "value": "IMMACULATE CONDITION",
+    "quote": "IMMACULATE CONDITION"
+   },
+   "features": [
+    {
+     "name": "Audio Control On The Steering Wheel",
+     "quote": "Audio Control On The Steering Wheel"
+    },
+    {
+     "name": "Climate Control",
+     "quote": "Climate Control"
+    },
+    {
+     "name": "Fog Lamps",
+     "quote": "Fog Lamps"
+    }
+   ],
+   "summary": "This 2023 Mercedes Benz C43 Station AMG is finished in silver and has covered only 4,000 km. It features a fully automatic transmission, climate control, fog lamps, and steering wheel audio controls. The vehicle is reported to be in immaculate condition with no accident history."
+  },
+  "35": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2017 Mini Cooper S. No additional details regarding price, mileage, or specifications are provided in the listing."
+  },
+  "36": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "EXCELLENT CONDITION",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "Full Options",
+     "quote": "FULL OPTIONS"
+    }
+   ],
+   "summary": "This is a 2020 Mercedes G63 Urban featuring full options. The seller states the vehicle is in excellent condition."
+  },
+  "37": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "V6",
+    "quote": "V6"
+   },
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": {
+    "value": "Original Chassis condition ( No Repair)",
+    "quote": "Original Chassis condition ( No Repair)"
+   },
+   "service_history": {
+    "value": "Regularly serviced",
+    "quote": "Regularly serviced"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Excellent condition",
+    "quote": "Excellent condition"
+   },
+   "features": [
+    {
+     "name": "New tires",
+     "quote": "New Tires"
+    }
+   ],
+   "summary": "This is a 2019 V6 model featuring an original chassis condition with no repairs and comes with new tires and two keys. The vehicle is in excellent condition and has been regularly serviced."
+  },
+  "38": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "yellow",
+    "quote": "Finished in Giallo Triplo Strato (Triple Layer Yellow)"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "Finished in Nero (Black) Leather & Alcantara Interior with Giallo (Yellow) Stitching"
+   },
+   "body_type": {
+    "value": "convertible",
+    "quote": "2022 Ferrari SF90 Spider Assetto Fiorano Package"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "8 Speed Dual-Clutch Automatic Transmission"
+   },
+   "engine": {
+    "value": "4.0L",
+    "quote": "4.0L V8 Twin-Turbocharged Engine + eMotor"
+   },
+   "cylinders": {
+    "value": 8,
+    "quote": "4.0L V8 Twin-Turbocharged Engine + eMotor"
+   },
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Carbon fibre Wheels",
+     "quote": "Carbon fibre Wheels"
+    },
+    {
+     "name": "Yellow Brake Callipers",
+     "quote": "Yellow Brake Callipers"
+    },
+    {
+     "name": "Carbon Fibre Racing Seats",
+     "quote": "Carbon Fibre Racing Seats"
+    },
+    {
+     "name": "Surround View",
+     "quote": "Surround View"
+    },
+    {
+     "name": "Front and Rear Parking Sensors",
+     "quote": "Front and Rear Parking Sensors"
+    }
+   ],
+   "summary": "This 2022 Ferrari SF90 Spider is equipped with the Assetto Fiorano Package and finished in a Giallo Triplo Strato exterior with a Nero black leather and Alcantara interior. It features a 4.0L V8 twin-turbocharged engine paired with an eMotor and an 8-speed dual-clutch automatic transmission producing an all-wheel-drive setup."
+  },
+  "39": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "blue",
+    "quote": "AMAZING BLUE COLOR"
+   },
+   "interior_colour": null,
+   "body_type": {
+    "value": "sedan",
+    "quote": "GHIBLI"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": {
+    "value": "none",
+    "quote": "FREE ACCIDENT"
+   },
+   "service_history": {
+    "value": "full",
+    "quote": "Full Service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "ALHOOT MOTORS DEALS WITH GCC CARS ONLY!"
+   },
+   "condition_summary": {
+    "value": "Clean & Neat Inside/Outside",
+    "quote": "Clean & Neat Inside/Outside"
+   },
+   "features": [],
+   "summary": "This Maserati Ghibli features an amazing blue color and a V6 engine with GCC specifications. It has a full service history and is guaranteed accident free. The vehicle is presented in a clean and neat condition inside and outside."
+  },
+  "40": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "9G-TRONIC automatic transmission"
+   },
+   "engine": {
+    "value": "3.0L",
+    "quote": "3.0L turbocharged inline-6 engine"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "inline-6 engine"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "5 Years Gargash Auto Warranty"
+   },
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "3 Years Service Contract"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "SHOWROOMS"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Alloy Wheels",
+     "quote": "21\" Alloy Wheels"
+    },
+    {
+     "name": "Panoramic sunroof",
+     "quote": "Panoramic sunroof"
+    },
+    {
+     "name": "Apple CarPlay & Android Auto",
+     "quote": "Apple CarPlay & Android Auto"
+    },
+    {
+     "name": "Wireless charging",
+     "quote": "Wireless charging"
+    },
+    {
+     "name": "Navigation system",
+     "quote": "Navigation system"
+    },
+    {
+     "name": "Burmester surround sound system",
+     "quote": "Burmester® surround sound system"
+    },
+    {
+     "name": "Ambient interior lighting",
+     "quote": "Ambient interior lighting"
+    },
+    {
+     "name": "Heated & ventilated front seats",
+     "quote": "Heated & ventilated front seats"
+    },
+    {
+     "name": "Adaptive cruise control",
+     "quote": "Adaptive cruise control"
+    },
+    {
+     "name": "Lane keeping assist",
+     "quote": "Lane keeping assist"
+    },
+    {
+     "name": "Blind spot monitoring",
+     "quote": "Blind spot monitoring"
+    },
+    {
+     "name": "360-degree camera",
+     "quote": "360-degree camera"
+    },
+    {
+     "name": "Head-up display",
+     "quote": "Head-up display"
+    },
+    {
+     "name": "Keyless entry & push start",
+     "quote": "Keyless entry & push start"
+    },
+    {
+     "name": "Power tailgate",
+     "quote": "Power tailgate"
+    },
+    {
+     "name": "Soft-close doors",
+     "quote": "Soft-close doors"
+    }
+   ],
+   "summary": "This is a 2024 Mercedes-Benz GLS450 SUV featuring GCC specifications and a new facelift. It is equipped with a 3.0L turbocharged inline-6 engine, 4MATIC all-wheel drive, and a 9G-TRONIC automatic transmission. The vehicle includes a 5-year Gargash Auto Warranty and a 3-year service contract."
+  },
+  "41": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specs"
+   },
+   "accident_history": {
+    "value": "no accidents",
+    "quote": "No accidents"
+   },
+   "service_history": {
+    "value": "full service history",
+    "quote": "FSH"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "No faults, No accidents, No Flood",
+    "quote": "No faults, No accidents, No Flood"
+   },
+   "features": [
+    {
+     "name": "reverse camera",
+     "quote": "reverse Camera"
+    }
+   ],
+   "summary": "This is a 2021 Xterra 4x4 with GCC specifications and full service history. The vehicle has had one owner, original paint, original kilometers, and features a screen with a reverse camera. The seller states there are no faults, accidents, or flood history."
+  },
+  "42": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 23900,
+    "quote": "Mileage: 23,900 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "Spec: GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "Service Contract: 28/08/2028 (AGMC)"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "We welcome you to visit our showroom"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "starlights",
+     "quote": "4 buttons starlights!"
+    }
+   ],
+   "summary": "This 2019 Rolls Royce Ghost Black Badge has a GCC specification and a mileage of 23,900 Kms. It features a service contract valid until 28/08/2028 and 4 button starlights."
+  },
+  "43": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "G.C.C"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "in excellent condition",
+    "quote": "IN EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "leather seats",
+     "quote": "leather seats"
+    },
+    {
+     "name": "electric seats",
+     "quote": "electric seats"
+    },
+    {
+     "name": "sunroof",
+     "quote": "sunroof"
+    }
+   ],
+   "summary": "This is a 2006 Hummer with GCC specifications and full options. The vehicle features leather seats, electric seats, and a sunroof, and is described as being in excellent condition."
+  },
+  "44": {
+   "asking_price_aed": {
+    "value": 159750,
+    "quote": "AED 159,750.00 in cash"
+   },
+   "monthly_instalment_aed": {
+    "value": 2816,
+    "quote": "AED 2,816.00 monthly for 5 years with 10% Down-Payment"
+   },
+   "mileage_km": {
+    "value": 102000,
+    "quote": "102,000 km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "SUV"
+   },
+   "fuel": {
+    "value": "petrol",
+    "quote": "petrol"
+   },
+   "transmission": {
+    "value": "automatic",
+    "quote": "8-speed Automatic AWD"
+   },
+   "engine": {
+    "value": "3.0 L",
+    "quote": "3.0 L"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Good",
+    "quote": "Condition: Good"
+   },
+   "features": [
+    {
+     "name": "Rim size 16″",
+     "quote": "Rim size 16″"
+    }
+   ],
+   "summary": "This 2019 Land Rover Range Rover Sport HSE is a GCC specification SUV equipped with a 3.0 L V6 petrol engine and an 8-speed automatic AWD transmission. It has a mileage of 102,000 km and is in good condition. The vehicle comes with a warranty and features 16-inch rims."
+  },
+  "45": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "1 year warranty"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "very good condition",
+    "quote": "very good condition"
+   },
+   "features": [
+    {
+     "name": "Full options",
+     "quote": "Full options"
+    }
+   ],
+   "summary": "This vehicle is offered with a 1 year warranty and is in very good condition. It comes with full options."
+  },
+  "46": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 12000,
+    "quote": "DONE ONLY 12,000km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "ROADSTER"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Our showroom is located in the heart of Dubai’s automobile trading, Sheikh Zayed road"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This 2009 Mercedes SLR McLaren Roadster features a GCC specification and has covered 12,000 km. It is being offered by a showroom located on Sheikh Zayed Road in Dubai."
+  },
+  "47": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 122090,
+    "quote": "122,090 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Spec"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "showroom"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This 2017 Maserati Levante S is a GCC specification model with 122,090 Kms on the odometer. It features a previous service record and is available for viewing at the showroom."
+  },
+  "48": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "white",
+    "quote": "white color"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2010 Mitsubishi Pajero finished in a white color. It is a GCC specification vehicle."
+  },
+  "49": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 500,
+    "quote": "500 KM ONLY"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "ROADSTER"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automated manual",
+    "quote": "7-speed ISR (Independent Shifting Rod) automated manual transmission"
+   },
+   "engine": {
+    "value": "6.5-liter",
+    "quote": "6.5-liter V12"
+   },
+   "cylinders": {
+    "value": 12,
+    "quote": "6.5-liter V12"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Carbon-ceramic brake system",
+     "quote": "Carbon-ceramic brake system ensures excellent stopping power and performance under high stress."
+    },
+    {
+     "name": "Adaptive suspension",
+     "quote": "Adaptive suspension with Lamborghini's Dynamic Steering system allows for precise handling and responsiveness."
+    },
+    {
+     "name": "Driving Modes",
+     "quote": "Offers multiple driving modes, including Strada"
+    }
+   ],
+   "summary": "This 2022 Lamborghini Ultimae Roadster is a GCC specification model with only 500 km on the odometer. It features a 6.5-liter V12 engine paired with a 7-speed ISR automated manual transmission and all-wheel drive. The vehicle is equipped with carbon-ceramic brakes, adaptive suspension, and multiple driving modes."
+  },
+  "50": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This 2003 Mercedes Benz E240 features a V6 engine, a black interior, and low mileage. It is a fresh Japan import that is described as a neat and clean car."
+  },
+  "51": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2004 Mercedes Benz E320 featuring a black interior and a Japan import specification. The vehicle is described as a neat and clean car with low mileage. It is offered by a dealer."
+  },
+  "52": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "The seller states that it is a neat and clean car.",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [
+    {
+     "name": "Dynamic Seats",
+     "quote": "Dynamic Seats"
+    },
+    {
+     "name": "Cooling Seats",
+     "quote": "Cooling Seats"
+    }
+   ],
+   "summary": "This is a 2014 Mercedes Benz S63 AMG featuring a black interior, dynamic seats, and cooling seats. It is a fresh Japan import with low mileage and is described as a neat and clean car."
+  },
+  "53": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Interior Black"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2014 Ford Explorer XLT featuring a black interior and a fresh Japan import. The vehicle is described as a neat and clean car with low mileage. It is offered by a showroom with multiple industry years of experience."
+  },
+  "54": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 0,
+    "quote": "0KM"
+   },
+   "exterior_colour": {
+    "value": "silver",
+    "quote": "Silver Color"
+   },
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "7 Seats"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "1.6L",
+    "quote": "1.6 Turbo"
+   },
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "warranty 5 years or 150k"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Brand New 0 KM",
+    "quote": "Brand New 0 KM"
+   },
+   "features": [],
+   "summary": "This is a brand new 2025 Kaiyi X7 with 0 KM and a silver exterior. It features a 1.6L turbocharged engine, 7 seats, and a 5-year or 150,000 km warranty."
+  },
+  "55": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "beige",
+    "quote": "Interior Beige"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "The car is described as neat and clean with low mileage.",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2012 Ford Explorer XLT featuring a beige interior and a fresh Japanese import specification. The vehicle is described as being neat and clean with low mileage."
+  },
+  "56": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 27000,
+    "quote": "Only 27000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "other",
+    "quote": "Korean specifications"
+   },
+   "accident_history": {
+    "value": "free of accidents",
+    "quote": "Completely free of paint, accidents and scratches"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "please visit the showroom in Al Aweer Auto Market"
+   },
+   "condition_summary": {
+    "value": "Completely free of paint, accidents and scratches",
+    "quote": "Completely free of paint, accidents and scratches"
+   },
+   "features": [],
+   "summary": "This is a 2022 BMW 320i with 27,000 km on the odometer and Korean specifications. The vehicle is reported to be completely free of paint, accidents, and scratches, and includes two agency keys."
+  },
+  "57": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "yellow",
+    "quote": "SOLIS YELLOW"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "black interior"
+   },
+   "body_type": {
+    "value": "convertible",
+    "quote": "SPIDER"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": {
+    "value": 8,
+    "quote": "V8"
+   },
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "car showroom"
+   },
+   "condition_summary": {
+    "value": "The car is in excellent condition and like brand new.",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "Carbon exterior and interior",
+     "quote": "- CARBON EXTERIOR & INTERIOR"
+    },
+    {
+     "name": "Carbon Ceramic Brakes & Yellow Brake Pads",
+     "quote": "- Carbon Ceramic Brakes & Yellow Brake Pads"
+    },
+    {
+     "name": "20/21 Inch Wheels",
+     "quote": "- 20/21 Inch Wheels from (1221)"
+    },
+    {
+     "name": "Keyless Start",
+     "quote": "- Keyless Start"
+    },
+    {
+     "name": "Front Lift System",
+     "quote": "- Front Lift System"
+    },
+    {
+     "name": "Drive Mode",
+     "quote": "- Drive Mode"
+    },
+    {
+     "name": "PDC Front and Rear Camera",
+     "quote": "- PDC Front and Rear Camera"
+    },
+    {
+     "name": "Auto LED Headlights",
+     "quote": "- Auto LED Headlights"
+    },
+    {
+     "name": "Auto Climate Control",
+     "quote": "- Auto Climate Control"
+    },
+    {
+     "name": "Full Alcantara Sport Seats in Black",
+     "quote": "- Full Alcantara Sport Seats in Black"
+    },
+    {
+     "name": "Alcantara Package",
+     "quote": "- Alcantara Package"
+    },
+    {
+     "name": "Multi-Functional Carbon Steering Wheel",
+     "quote": "- Multi-Functional Carbon Steering Wheel"
+    },
+    {
+     "name": "MERIDIAN Surround Soundsystem",
+     "quote": "- MERIDIAN Surround Soundsystem"
+    },
+    {
+     "name": "Navigation",
+     "quote": "- Navigation"
+    },
+    {
+     "name": "Bluetooth",
+     "quote": "- Bluetooth (Audio & Telephone)"
+    },
+    {
+     "name": "Apple Car Play/ Android",
+     "quote": "- Apple Car Play/ Android"
+    }
+   ],
+   "summary": "This 2016 McLaren 675LT Spider features a Solis Yellow exterior paired with a black interior and full carbon trim. It comes equipped with a twin-turbo V8 engine and numerous performance and luxury options including carbon ceramic brakes, a front lift system, and a Meridian sound system."
+  },
+  "58": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 58465,
+    "quote": "58,465 KMs"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "6.75L",
+    "quote": "6.75L V8"
+   },
+   "cylinders": {
+    "value": 8,
+    "quote": "6.75L V8"
+   },
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Auto Deals, a leading luxury car dealership in Dubai"
+   },
+   "condition_summary": {
+    "value": "Perfect Condition",
+    "quote": "Perfect Condition"
+   },
+   "features": [],
+   "summary": "This is a 2009 Bentley Brooklands powered by a 6.75L V8 engine with a mileage of 58,465 KMs. The car is stated to be in perfect condition."
+  },
+  "59": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Very clean Like new",
+    "quote": "Very clean Like new"
+   },
+   "features": [
+    {
+     "name": "Panorama",
+     "quote": "panorama"
+    },
+    {
+     "name": "Full option",
+     "quote": "Full option"
+    },
+    {
+     "name": "Panorama",
+     "quote": "Panorama"
+    },
+    {
+     "name": "4 wheel drive",
+     "quote": "4 weal"
+    }
+   ],
+   "summary": "This is a 2014 Mini Countryman S with a GCC specification. It is described as a full option model featuring a panoramic roof and four-wheel drive. The seller states the vehicle is very clean and like new."
+  },
+  "60": {
+   "asking_price_aed": {
+    "value": 32000,
+    "quote": "32000 Aed"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 36000,
+    "quote": "36000 km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.0L",
+    "quote": "-2.0L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "-4 Cyl"
+   },
+   "regional_spec": {
+    "value": "us",
+    "quote": "American Spec"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": "well maintained",
+    "quote": "Well Maintained"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "AUTO BANK"
+   },
+   "condition_summary": {
+    "value": "Excellent Condition",
+    "quote": "Excellent Condition"
+   },
+   "features": [],
+   "summary": "This 2019 Volkswagen Beetle features a 2.0L 4-cylinder engine and has covered 36,000 km. It comes in American spec and is described as being in excellent condition with well-maintained service history."
+  },
+  "61": {
+   "asking_price_aed": {
+    "value": 36999,
+    "quote": "36,999 AED"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 169859,
+    "quote": "169859 Km"
+   },
+   "exterior_colour": {
+    "value": "blue",
+    "quote": "BLUE"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2500 cc",
+    "quote": "2500 Cc"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "4 Cylinder"
+   },
+   "regional_spec": {
+    "value": "us",
+    "quote": "USA"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2018 Toyota Camry LE with an American specification, finished in blue. It features a 2500 cc 4-cylinder engine and has a recorded mileage of 169,859 km. The asking price for this vehicle is 36,999 AED."
+  },
+  "62": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Interior Black"
+   },
+   "body_type": {
+    "value": "suv",
+    "quote": "FORD EXPLORER"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat and clean car.",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2010 Ford Explorer XLT fresh from a Japan import featuring a black interior and low mileage. It is described as a neat and clean vehicle."
+  },
+  "63": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": {
+    "value": "accident free",
+    "quote": "ACCIDENT FREE"
+   },
+   "service_history": {
+    "value": "full service",
+    "quote": "Full Service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Trusted CARS dealership in the UAE."
+   },
+   "condition_summary": {
+    "value": "Clean & Neat Inside/Outside",
+    "quote": "Clean & Neat Inside/Outside"
+   },
+   "features": [
+    {
+     "name": "Panoramic roof",
+     "quote": "PANORAMIC ROOF"
+    }
+   ],
+   "summary": "This GCC specification Mini Countryman John Cooper Works is offered by a dealer with a full service history and guaranteed accident-free status. It is described as clean and neat both inside and outside with original keys and new condition tires. Additional features include a panoramic roof."
+  },
+  "64": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "white",
+    "quote": "AWESOME WHITE COLOR"
+   },
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "AUDI Q7"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "4.0L",
+    "quote": "4.0 V6"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC SPECS"
+   },
+   "accident_history": {
+    "value": false,
+    "quote": "NEVER BEEN RESPRAYED BEFORE"
+   },
+   "service_history": {
+    "value": true,
+    "quote": "SERVICED ON TIME"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "CLEANEST AUDI Q7 V6 IN UAE VERY NEAT INSIDE AND OUTSIDE",
+    "quote": "CLEANEST AUDI Q7 V6 IN UAE VERY NEAT INSIDE AND OUTSIDE"
+   },
+   "features": [
+    {
+     "name": "7 seats",
+     "quote": "7 SEATS"
+    },
+    {
+     "name": "Blind spot monitor",
+     "quote": "BLIND SPOT"
+    },
+    {
+     "name": "Cooling and heating seats",
+     "quote": "COOLING AND HEATING SEATS"
+    },
+    {
+     "name": "Panoramic roof",
+     "quote": "PANORAMIC ROOF"
+    },
+    {
+     "name": "Keyless start",
+     "quote": "KEYLESS START"
+    },
+    {
+     "name": "Keyless entry",
+     "quote": "KEYLESS ENTRY"
+    }
+   ],
+   "summary": "This is a Supercharged Audi Q7 V6 featuring GCC specs and a 7-seater configuration. It comes equipped with a panoramic roof, cooling and heating seats, keyless entry and start, and blind spot monitoring. The vehicle has been regularly serviced and is reported to be in excellent condition with no accident or respray history."
+  },
+  "65": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 71000,
+    "quote": "71000 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2021 Dodge Challenger SXT with a mileage of 71,000 km. The vehicle comes with a warranty."
+  },
+  "66": {
+   "asking_price_aed": {
+    "value": 79999,
+    "quote": "Option 3 - AED 79,999 cash."
+   },
+   "monthly_instalment_aed": {
+    "value": 1300,
+    "quote": "AED 1300 monthly"
+   },
+   "mileage_km": {
+    "value": 0,
+    "quote": "Odometer : 0 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "1.6L",
+    "quote": "1.6L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "V4"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Under Agancy Warranty 5 Years"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom NO: #10"
+   },
+   "condition_summary": {
+    "value": "Brand New",
+    "quote": "Brand New"
+   },
+   "features": [],
+   "summary": "This is a brand new 2024 Opel Grandland Ultimate with 0 KM on the odometer. It features a 1.6L V4 engine and GCC specifications. The vehicle comes with a 5-year agency warranty and is offered with flexible payment plans or a cash price of AED 79,999."
+  },
+  "67": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2022 Nissan Patrol Super Safari. No additional vehicle specifications, pricing, mileage, or condition details were provided in the listing."
+  },
+  "68": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 34927,
+    "quote": "Mileage 34,927 KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "LX SUV"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "AT"
+   },
+   "engine": {
+    "value": "3.5L",
+    "quote": "3.5L"
+   },
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specs"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": true,
+    "quote": "Lexus Service History"
+   },
+   "warranty": {
+    "value": true,
+    "quote": "Lexus Warranty with all Al Futtaim Pre-Owned vehicles"
+   },
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "2 years Free servicing"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Lexus Pre-Owned - Al-Futtaim Motors"
+   },
+   "condition_summary": {
+    "value": "Excellent Condition",
+    "quote": "Excellent Condition"
+   },
+   "features": [],
+   "summary": "This is a Lexus LX600 F Sport SUV featuring a 3.5L automatic engine and GCC specifications. It has a recorded mileage of 34,927 km and comes with a Lexus service history and warranty in excellent condition."
+  },
+  "69": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "white",
+    "quote": "white"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2008 Mitsubishi Pajero finished in white with a GCC regional specification."
+  },
+  "70": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Interior Black"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "visit Our Showroom Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2013 Mercedes Benz GLK350 featuring a black interior and a Japan import specification. The vehicle is described as a neat and clean car with low mileage. It is a recently arrived fresh import available from an experienced automotive dealer."
+  },
+  "71": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 71000,
+    "quote": "71000 km"
+   },
+   "exterior_colour": {
+    "value": "grey",
+    "quote": "Grey Exterior"
+   },
+   "interior_colour": {
+    "value": "tan",
+    "quote": "Tan Leather Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "3.0L",
+    "quote": "3.0L"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Agency warranty"
+   },
+   "warranty_end": {
+    "value": "January 2027",
+    "quote": "January 2027"
+   },
+   "service_contract": {
+    "value": true,
+    "quote": "service package"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "showroom"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Leather Interior",
+     "quote": "Tan Leather Interior"
+    }
+   ],
+   "summary": "This is a 2022 Lincoln Aviator Presidential featuring GCC specifications and 71,000 km on the odometer. It is equipped with a 3.0L turbocharged V6 engine, a grey exterior, and a tan leather interior. The vehicle comes with an agency warranty and service package valid until January 2027."
+  },
+  "72": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 13000,
+    "quote": "13000 KM"
+   },
+   "exterior_colour": {
+    "value": "white",
+    "quote": "White"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "4.0",
+    "quote": "4.0"
+   },
+   "cylinders": {
+    "value": 8,
+    "quote": "V8"
+   },
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "JAPANESE SPECS"
+   },
+   "accident_history": {
+    "value": "No Accident",
+    "quote": "No Accident"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Scratch Less Car No Paint No Accident Low Mileage",
+    "quote": "Scratch Less Car No Paint No Accident Low Mileage"
+   },
+   "features": [
+    {
+     "name": "Panoramic Sunroof",
+     "quote": "Panoramic Sunroof"
+    },
+    {
+     "name": "Lane Assist",
+     "quote": "Lane Assist"
+    },
+    {
+     "name": "Radar",
+     "quote": "Radar"
+    },
+    {
+     "name": "Adaptive Cruise Control",
+     "quote": "Adaptive Cruise Control"
+    },
+    {
+     "name": "Ambient lights",
+     "quote": "64 Colour Ambient lights"
+    },
+    {
+     "name": "Surround Sound System",
+     "quote": "Brumester Surround Sound System"
+    }
+   ],
+   "summary": "This 2019 Mercedes C63s AMG is a fresh import with Japanese specs and a low mileage of 13,000 km. It features a 4.0L V8 Biturbo engine with 503 HP, a white exterior, and a black interior. The vehicle is reported to have no accidents, no paint, and is in scratch-less condition."
+  },
+  "73": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 45000,
+    "quote": "45,000KM"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": true,
+    "quote": "RECENT SERVICE DONE FROM ROLLS ROYCE"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Welcome to Al Qalam Motors! Our showroom is located in the heart of Dubai’s automobile trading, Sheikh Zayed road"
+   },
+   "condition_summary": {
+    "value": "CAR HAS 4 BRAND NEW TYRES",
+    "quote": "CAR HAS 4 BRAND NEW TYRES"
+   },
+   "features": [
+    {
+     "name": "Star Light",
+     "quote": "STAR LIGHT"
+    }
+   ],
+   "summary": "This 2017 Rolls-Royce Wraith features a GCC specification and has covered 45,000 km. It has a recent service done from Rolls-Royce and comes with 4 brand new tyres."
+  },
+  "74": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "two-tone",
+    "quote": "TWO TONE EXTERIOR"
+   },
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "DROPHEAD"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "WARRANTY DEC 2026"
+   },
+   "warranty_end": {
+    "value": "December 2026",
+    "quote": "WARRANTY DEC 2026"
+   },
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "EXOTIC CARS SHOWROOM"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This Phantom Drophead features a two-tone exterior and low mileage. It comes with a warranty valid until December 2026."
+  },
+  "75": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "3.6-liter",
+    "quote": "3.6-liter V6 engine"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Dual front airbags",
+     "quote": "Dual front airbags"
+    },
+    {
+     "name": "Side-curtain airbags",
+     "quote": "side-curtain airbags"
+    },
+    {
+     "name": "Stability control",
+     "quote": "stability control"
+    },
+    {
+     "name": "Anti-lock braking system",
+     "quote": "Anti-lock braking system (ABS)"
+    },
+    {
+     "name": "Traction control",
+     "quote": "traction control"
+    }
+   ],
+   "summary": "This is a 2015 Jeep Wrangler Sahara with GCC specifications, featuring a 3.6-liter V6 engine. It comes equipped with dual front airbags, side-curtain airbags, stability control, an anti-lock braking system, and traction control."
+  },
+  "76": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "suv",
+    "quote": "Highlander"
+   },
+   "fuel": {
+    "value": "hybrid",
+    "quote": "hybrid"
+   },
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Very clean car outside and inside",
+    "quote": "very clean car outside and inside"
+   },
+   "features": [
+    {
+     "name": "full options",
+     "quote": "full options"
+    }
+   ],
+   "summary": "This is a 2021 Toyota Highlander hybrid featuring full options. The seller states that the vehicle is very clean both outside and inside."
+  },
+  "77": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 98000,
+    "quote": "98000 km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": {
+    "value": 4,
+    "quote": "V4"
+   },
+   "regional_spec": {
+    "value": "us",
+    "quote": "Usa Specification"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Clean car",
+    "quote": "Clean car"
+   },
+   "features": [
+    {
+     "name": "Sunroof",
+     "quote": "Sunroof"
+    },
+    {
+     "name": "Digital kilometer meter",
+     "quote": "Digital kilometer meter"
+    },
+    {
+     "name": "Reverse camera",
+     "quote": "Reverse camera"
+    },
+    {
+     "name": "Parking sensor",
+     "quote": "Parking sensor"
+    }
+   ],
+   "summary": "This 2019 Audi A5 features a USA specification and a mileage of 98,000 km. It is described as a clean car equipped with a sunroof, digital kilometer meter, reverse camera, and parking sensors."
+  },
+  "78": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a Nissan Versa SR listing. The seller mentions in-house installment options with a ten thousand down payment."
+  },
+  "79": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 73000,
+    "quote": "73000kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "6.0L",
+    "quote": "6.0L"
+   },
+   "cylinders": {
+    "value": 12,
+    "quote": "W12"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC SPECS"
+   },
+   "accident_history": {
+    "value": "none",
+    "quote": "Accident free"
+   },
+   "service_history": {
+    "value": "full agency",
+    "quote": "FULL SERVICE HISTORY"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "pristine condition",
+    "quote": "pristine condition"
+   },
+   "features": [
+    {
+     "name": "new suspensions",
+     "quote": "new suspensions included"
+    },
+    {
+     "name": "brand new tyres",
+     "quote": "Brand new tyres"
+    }
+   ],
+   "summary": "This 2004 Bentley Continental GT features a 6.0L W12 engine and has covered 73000kms with full agency service history. It is a GCC specification model described as accident-free and in pristine condition with brand new tyres."
+  },
+  "80": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 11000,
+    "quote": "11,000 KM"
+   },
+   "exterior_colour": {
+    "value": "grey",
+    "quote": "GRAY COLOR"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "WARRANTY AVAILABLE"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2024 Volkswagen Golf GTI finished in a gray color with 11,000 km on the odometer. It features GCC specs and has a warranty available."
+  },
+  "81": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "FRESH JAPAN IMPORT"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [],
+   "summary": "This is a 2006 Bentley Flying Spur that is a fresh Japan import featuring a black interior and low mileage. The vehicle is described as neat and clean."
+  },
+  "82": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": "full dealer service history",
+    "quote": "DEALER FULL SERVICE HISTORY"
+   },
+   "warranty": {
+    "value": true,
+    "quote": "DEALER WARRANTY"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "The car is in excellent condition.",
+    "quote": "EXCELLENT CONDITION"
+   },
+   "features": [],
+   "summary": "This 2019 Rolls Royce Dawn Black Badge features a GCC specification and comes with a dealer warranty and dealer full service history. The vehicle is stated to be in excellent condition and is a special ordered model."
+  },
+  "83": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": {
+    "value": "black",
+    "quote": "Black Interior"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "Japan Import"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Mirza Automobile FZE"
+   },
+   "condition_summary": {
+    "value": "Neat & Clean Car",
+    "quote": "Neat & Clean Car"
+   },
+   "features": [
+    {
+     "name": "Dynamic Seats",
+     "quote": "Dynamic Seats"
+    },
+    {
+     "name": "Cooling Seats",
+     "quote": "Cooling Seats"
+    }
+   ],
+   "summary": "This is a 2018 Mercedes Benz S63s AMG featuring a black interior, dynamic seats, and cooling seats. It is described as a clean car that is a recent Japan import with low mileage."
+  },
+  "84": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "With Warranty"
+   },
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "+ Service"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Our showroom is located in the heart of Dubai’s automobile trading, Sheikh Zayed road"
+   },
+   "condition_summary": {
+    "value": "Brand new Limited Edition 1 OF 1",
+    "quote": "Brand NEW GCC LWB LIMITED EDITION ( 1 OF 1)"
+   },
+   "features": [],
+   "summary": "This is a brand new 2024 Genesis G90 LWB Limited Edition 1 of 1 model with GCC specifications. It comes with a warranty and service. The vehicle is offered by a dealer in Dubai."
+  },
+  "85": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "THE ELITE CARS - THE TRUE DEFINITION OF LUXURY The Elite Cars, a subsidiary of Elite Group Holding, is a leading multi-brand dealership"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Burmester sound system",
+     "quote": "BURMESTER SOUND"
+    }
+   ],
+   "summary": "This is a 2021 Mercedes Brabus Rocket 900, one of only 10 made, featuring low mileage and a Burmester sound system. It is offered by a luxury automotive dealership."
+  },
+  "86": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "FREE SERVICE CONTRACT"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "showroom"
+   },
+   "condition_summary": {
+    "value": "BRAND NEW",
+    "quote": "BRAND NEW"
+   },
+   "features": [
+    {
+     "name": "Electric drive units",
+     "quote": "electric drive units"
+    }
+   ],
+   "summary": "This is a brand new 2024 Lamborghini Revuelto featuring a V12 engine combined with electric drive units that produce a total power output of 1,001 bhp. The vehicle comes with a free service contract and three free services, and its car file is open in the dealer."
+  },
+  "87": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": {
+    "value": "original Chassis condition ( No repair)",
+    "quote": "original Chassis condition ( No repair)"
+   },
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "Excellent condition",
+    "quote": "Excellent condition"
+   },
+   "features": [
+    {
+     "name": "Panoramic roof",
+     "quote": "Panoramic roof"
+    },
+    {
+     "name": "Leather seats",
+     "quote": "leather Seats"
+    },
+    {
+     "name": "Screen with reverse camera",
+     "quote": "Screen with revere camera"
+    },
+    {
+     "name": "Original airbags",
+     "quote": "Original air bags"
+    }
+   ],
+   "summary": "This is a 2020 model vehicle described as being in excellent condition with original airbags and an original chassis having no repairs. It is a full option model equipped with leather seats, a panoramic roof, and a screen with a reverse camera."
+  },
+  "88": {
+   "asking_price_aed": {
+    "value": 115000,
+    "quote": "Option 3 - AED 115,000 cash."
+   },
+   "monthly_instalment_aed": {
+    "value": 1850,
+    "quote": "1,850 AED Monthly"
+   },
+   "mileage_km": {
+    "value": 15858,
+    "quote": "15,858 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "3.0L",
+    "quote": "3.0L"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "V6"
+   },
+   "regional_spec": {
+    "value": "other",
+    "quote": "Korean"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty : 3rd Party (2 Years)"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom NO: #10 , #41 , #146 And #245"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This 2023 Hyundai Genesis G80 has a mileage of 15,858 Kms and features a V6 3.0L engine with Korean specification. It comes with a 2-year third-party warranty and flexible payment options, including a cash price of 115,000 AED."
+  },
+  "89": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "CONVERTIBLE"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": {
+    "value": false,
+    "quote": "Guaranteed Accident Free"
+   },
+   "service_history": {
+    "value": "full",
+    "quote": "Full Service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Trusted CARS dealership in the UAE."
+   },
+   "condition_summary": {
+    "value": "Mechanical Issue Free - 4 New Condition Tires - Clean & Neat Inside/Outside",
+    "quote": "Mechanical Issue Free - 4 New Condition Tires - Original Keys - Full Service - Guaranteed Accident Free - Clean & Neat Inside/Outside"
+   },
+   "features": [],
+   "summary": "This is a convertible Mini Cooper JCW with GCC specification and full service history. The car is described as being free of mechanical issues, having four new condition tires, and featuring a clean and neat interior and exterior."
+  },
+  "90": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "white",
+    "quote": "white"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2012 Mitsubishi Pajero offered in white with a GCC specification. It is a full option model."
+  },
+  "91": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "4.0L",
+    "quote": "4.0L"
+   },
+   "cylinders": {
+    "value": 6,
+    "quote": "v6"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": {
+    "value": "TOYOTA LAND CRUISER 2009 FACELIFTED 2025 WITH INTERIOR AND EXTERIOR GCC IN EXCELLENT CONDITION",
+    "quote": "TOYOTA LAND CRUISER 2009 FACELIFTED 2025 WITH INTERIOR AND EXTERIOR GCC IN EXCELLENT CONDITION"
+   },
+   "features": [
+    {
+     "name": "Front TV",
+     "quote": "front TV"
+    },
+    {
+     "name": "360° camera",
+     "quote": "360° camera"
+    },
+    {
+     "name": "Leather seats",
+     "quote": "Leather seats"
+    },
+    {
+     "name": "Electric seat",
+     "quote": "Electric seat"
+    },
+    {
+     "name": "Headrests",
+     "quote": "Headrests"
+    },
+    {
+     "name": "DVD'S",
+     "quote": "DVD'S"
+    },
+    {
+     "name": "New rim's and tyre's",
+     "quote": "New rim's and tyre's"
+    },
+    {
+     "name": "Steering control",
+     "quote": "steering control"
+    },
+    {
+     "name": "Push Start",
+     "quote": "Push Start"
+    },
+    {
+     "name": "Cool box",
+     "quote": "Cool box"
+    }
+   ],
+   "summary": "This Toyota Land Cruiser is a 2009 model facelifted to 2025 style featuring a 4.0L V6 engine and GCC specifications. It is presented in excellent condition with various features including leather seats, a 360-degree camera, and a cool box."
+  },
+  "92": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": {
+    "value": 5805,
+    "quote": "From AED 5,805/mo"
+   },
+   "mileage_km": {
+    "value": 23900,
+    "quote": "Mileage: 23 900 kms"
+   },
+   "exterior_colour": {
+    "value": "white",
+    "quote": "Exterior: Diamond White"
+   },
+   "interior_colour": {
+    "value": "black",
+    "quote": "Interior: Black"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "japanese",
+    "quote": "Regional Specification: Japanese (4.5B Grade)"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty Includes"
+   },
+   "warranty_end": null,
+   "service_contract": {
+    "value": true,
+    "quote": "Up to 3 years Service Contract available"
+   },
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom"
+   },
+   "condition_summary": null,
+   "features": [
+    {
+     "name": "Unlimited claim limit warranty",
+     "quote": "Unlimited claim limit"
+    },
+    {
+     "name": "24/7 Roadside Assistance",
+     "quote": "24/7 Roadside Assistance"
+    },
+    {
+     "name": "Extended Coverage warranty",
+     "quote": "Extended Coverage"
+    }
+   ],
+   "summary": "This is a 2021 Mercedes-Benz GLS 63 AMG with 23,900 kms on the odometer, finished in Diamond White with a black interior. It features Japanese regional specification with a 4.5B grade and offers optional warranty and service contract extensions."
+  },
+  "93": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 271000,
+    "quote": "271000km"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a Land Rover LR4 2016 model with 271000km mileage, located in Abu Dhabi. No further specifications or details were provided by the seller."
+  },
+  "94": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": {
+    "value": "gold",
+    "quote": "goldcolor"
+   },
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": null,
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2013 Mitsubishi Pajero finished in a gold exterior color with GCC specifications. The vehicle is described as a full option model."
+  },
+  "95": {
+   "asking_price_aed": {
+    "value": 95000,
+    "quote": "Option 3 - AED 95,000 cash."
+   },
+   "monthly_instalment_aed": {
+    "value": 1950,
+    "quote": "Option 1 - AED 1,950 monthly for 5 years with 0% Down-Payment / flexible."
+   },
+   "mileage_km": {
+    "value": 970,
+    "quote": "Odometer : 970 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.5L",
+    "quote": "2.5L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "V4"
+   },
+   "regional_spec": {
+    "value": "other",
+    "quote": "Korea"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "Warranty : 3rd Party (2 Years)"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Showroom NO: #10 , #41 , #146 And #245"
+   },
+   "condition_summary": {
+    "value": "Almost New",
+    "quote": "Almost New"
+   },
+   "features": [],
+   "summary": "This 2023 Toyota Wildlander AWD features a 2.5L 4-cylinder engine and has a low mileage of 970 Kms. It comes with a 2-year third-party warranty and Korean specification. The vehicle is offered with flexible financing options or a cash price of AED 95,000."
+  },
+  "96": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 71000,
+    "quote": "71000 km"
+   },
+   "exterior_colour": {
+    "value": "grey",
+    "quote": "Grey"
+   },
+   "interior_colour": {
+    "value": "beige",
+    "quote": "Beige"
+   },
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": {
+    "value": "2.0L",
+    "quote": "2.0L"
+   },
+   "cylinders": {
+    "value": 4,
+    "quote": "4 Cylinders"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specifications"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Our showroom is open all week long"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a 2022 Volvo XC60 B5 FWD Momentum featuring GCC specifications and a grey exterior with a beige leather interior. It has a 2.0-liter turbocharged 4-cylinder engine and has covered 71,000 km."
+  },
+  "97": {
+   "asking_price_aed": {
+    "value": 299000,
+    "quote": "AED 299,000 /-"
+   },
+   "monthly_instalment_aed": null,
+   "mileage_km": {
+    "value": 65699,
+    "quote": "- Mileage 65,699 Kms"
+   },
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "convertible",
+    "quote": "Convertible"
+   },
+   "fuel": null,
+   "transmission": {
+    "value": "automatic",
+    "quote": "8 Auto Speed Gearbox"
+   },
+   "engine": {
+    "value": "6.0 L",
+    "quote": "6.0 V12 RWD"
+   },
+   "cylinders": {
+    "value": 12,
+    "quote": "V12"
+   },
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC Specifications"
+   },
+   "accident_history": null,
+   "service_history": {
+    "value": true,
+    "quote": "- Aston Martin Service History"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "GTA Cars 1, 6th Street, Al Qouz 3, Dubai, UAE"
+   },
+   "condition_summary": {
+    "value": "Excellent Condition",
+    "quote": "- Excellent Condition"
+   },
+   "features": [
+    {
+     "name": "Keyless Entry",
+     "quote": "- Keyless Entry"
+    },
+    {
+     "name": "Electric Leather Memory Seats",
+     "quote": "- Electric Leather Memory Seats"
+    },
+    {
+     "name": "Heated Seats",
+     "quote": "- Heated Seats"
+    },
+    {
+     "name": "Paddle Shifter",
+     "quote": "- Paddle Shifter"
+    },
+    {
+     "name": "Cruise Control",
+     "quote": "- Cruise Control"
+    },
+    {
+     "name": "Parking Sensors",
+     "quote": "- Parking Sensors"
+    },
+    {
+     "name": "Rear Camera",
+     "quote": "- Rear Camera"
+    },
+    {
+     "name": "Bang & Olufsen Surround Sound System",
+     "quote": "- Bang & Olufsen Surround Sound System"
+    },
+    {
+     "name": "Sports Suspension",
+     "quote": "- Sports Suspension"
+    },
+    {
+     "name": "Aston Martin Drive Modes",
+     "quote": "- Aston Martin Drive Modes"
+    },
+    {
+     "name": "Auto Headlights",
+     "quote": "- Auto Headlights"
+    },
+    {
+     "name": "Auto AC",
+     "quote": "- Auto AC"
+    },
+    {
+     "name": "Carbon Fiber Front Bumper & Side Skirts",
+     "quote": "- Carbon Fiber Front Bumper & Side Skirts"
+    },
+    {
+     "name": "Rear Spoiler",
+     "quote": "- Rear Spoiler"
+    },
+    {
+     "name": "Multi-Functional Steering Wheel",
+     "quote": "- Multi-Functional Steering Wheel"
+    },
+    {
+     "name": "Navigation",
+     "quote": "- Navigation"
+    },
+    {
+     "name": "Bluetooth",
+     "quote": "-Bluetooth (Audio & Telephone)"
+    }
+   ],
+   "summary": "This is a 2015 Aston Martin Vanquish Volante convertible featuring a 6.0 V12 engine and an automatic transmission with 65,699 kms on the odometer. It has GCC specifications, an Aston Martin service history, and is reported to be in excellent condition. The vehicle comes equipped with a range of features including navigation, heated electric leather memory seats, and a Bang & Olufsen sound system."
+  },
+  "98": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": {
+    "value": "van",
+    "quote": "Toyota Hiace"
+   },
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": null,
+   "accident_history": null,
+   "service_history": null,
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Al Nabeel Used Cars"
+   },
+   "condition_summary": {
+    "value": "Excellent condition",
+    "quote": "Excellent condition"
+   },
+   "features": [],
+   "summary": "This is a 2020 Toyota Hiace van listed by a dealer. The vehicle is described as being in excellent condition with original mileage. No pricing, mileage, or technical specifications are provided in the listing."
+  },
+  "99": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": {
+    "value": "accident free",
+    "quote": "Guaranteed Accident Free"
+   },
+   "service_history": {
+    "value": "full service",
+    "quote": "Full Service"
+   },
+   "warranty": null,
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "Trusted CARS dealership in the UAE."
+   },
+   "condition_summary": {
+    "value": "Clean & Neat Inside/Outside",
+    "quote": "Clean & Neat Inside/Outside"
+   },
+   "features": [
+    {
+     "name": "Panoramic roof",
+     "quote": "PANORAMIC"
+    }
+   ],
+   "summary": "This is a Mini Cooper S JCW offered with GCC specifications. It features a top-of-the-range package, panoramic roof, and full service history with guaranteed accident-free status."
+  },
+  "100": {
+   "asking_price_aed": null,
+   "monthly_instalment_aed": null,
+   "mileage_km": null,
+   "exterior_colour": null,
+   "interior_colour": null,
+   "body_type": null,
+   "fuel": null,
+   "transmission": null,
+   "engine": null,
+   "cylinders": null,
+   "regional_spec": {
+    "value": "gcc",
+    "quote": "GCC"
+   },
+   "accident_history": null,
+   "service_history": null,
+   "warranty": {
+    "value": true,
+    "quote": "WARRANTY AVAILABLE"
+   },
+   "warranty_end": null,
+   "service_contract": null,
+   "seller_type": {
+    "value": "dealer",
+    "quote": "EXOTIC CARS SHOWROOM"
+   },
+   "condition_summary": null,
+   "features": [],
+   "summary": "This is a GTC Speed with GCC specification and warranty available. It is offered by a dealer located in Dubai."
+  }
+ }
+}
