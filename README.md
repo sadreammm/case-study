@@ -36,17 +36,30 @@ For a limited demo without a key, set `AI_MODE=local`. If you already use OpenRo
 
 ## Why this stack
 
-Streamlit provides a lightweight browser chat with streamed replies, car cards and a viewing calendar. FastAPI owns search, scheduling and state and streams chat events to the client. A small Python agent uses Pydantic tool definitions so the model can translate natural language into validated calls. SQLite applies hard filters such as make, year and price before keyword ranking over listing text. It also persists profiles, chats, shortlists and bookings in one local database.
+I chose Streamlit for a browser-based chat with streaming replies, car cards and a viewing calendar. FastAPI owns the inventory, booking and state APIs. A small Python agent uses Pydantic tools so the backend can validate model-generated arguments. SQL filters structured fields such as make, year and price, then Python ranks the remaining listings by matching terms in the listing text. SQLite also keeps chats, buyer profiles, searches and bookings across restarts in one local database.
 
 ## Design and scope
 
-The model reads listing facts through tools and uses seller wording as evidence. Missing facts stay unknown. Chat history and listing IDs resolve references like “the first Mazda” and “it.” The browser retains a profile token so **New chat** can recall the buyer’s name, preferences, recent searches and saved cars. The assistant handles small talk and steers non-automotive and competitor requests back to the inventory. The server checks demo availability for managed cars Monday–Saturday, 08:00–20:00 Dubai time, and requires confirmation before a chat booking. A buyer’s budget and needs qualify a lead for export to `runtime/leads.csv`.
+**Design decisions.** The assistant grounds listing answers in seller evidence and treats missing facts as unknown. Listing IDs resolve follow-ups within a chat. The browser reuses a profile token to recall the buyer’s name, preferences, searches and saved cars across chats. The assistant handles small talk and declines unrelated or competitor requests. The backend enforces confirmation and availability for managed viewings Monday–Saturday, 08:00–20:00 Dubai time, and exports qualified leads with a budget and needs to `runtime/leads.csv`.
 
-A production version could connect the demo calendar to real seller availability, deliver seller callbacks and alerts, and add account sign-in across devices. This prototype keeps those records and the inventory local.
+**Out of scope.** A production version could sync the demo calendar with real seller availability, deliver seller callbacks and alerts, and recognize buyers across devices through account sign-in.
 
-## Demo transcripts and tests
+## Screenshots
 
-- [Multi-turn inventory search](assets/demo-transcripts.md#follow-a-listing-across-turns) shows the returned Mazda and follow-up questions about mileage and warranty.
-- [Recall in a new chat](assets/demo-transcripts.md#recall-a-search-and-saved-car-in-a-new-chat) shows **New chat** with the same buyer profile, followed by recall of a white SUV search and saved Mazda.
+These screenshots show the two required flows in an earlier Streamlit build. The linked transcripts show the same capabilities in the current tool-calling build.
 
-The transcripts were captured with Claude Haiku 5.5 through OpenRouter. Run the offline suite with `uv run pytest -m "not live"`. The suite includes Gemini adapter tests, booking and lead tests, and Streamlit interaction tests.
+### Multi-turn inventory conversation
+
+The buyer filters for a Mazda, asks the price of the same car, and saves it to the shortlist. [Current inventory transcript](assets/demo-transcripts.md#follow-a-listing-across-turns)
+
+![Streamlit chat showing a Mazda search under AED 40,000, a follow-up price question and the car saved to the shortlist.](assets/inventory-conversation.png)
+
+### Recall in a new chat
+
+The buyer selects **New chat** in the same profile. The new conversation recalls the previous budget, parking-sensor requirement, search and shortlisted Mazda. [Current recall transcript](assets/demo-transcripts.md#recall-a-search-and-saved-car-in-a-new-chat)
+
+![A separate Streamlit chat recalling a budget under AED 40,000, parking sensors, the previous Mazda search and saved listing #12.](assets/returning-buyer.png)
+
+## Tests
+
+Run the offline suite with `uv run pytest -m "not live"`. The current transcripts were captured with Claude Haiku 5.5 through OpenRouter.
