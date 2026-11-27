@@ -8,20 +8,24 @@ Install Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/). From the proje
 
 ```powershell
 uv sync --locked
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-For Gemini, set `GEMINI_API_KEY` in `.env` to your [Google AI Studio key](https://aistudio.google.com/apikey). Leaving it empty runs the local interpreter. Start FastAPI in the first terminal.
+To use Gemini, paste your Google AI Studio key after `GEMINI_API_KEY=` in `.env` and save the file. With the default configuration and no key, the assistant uses built-in rules to handle common requests such as finding a Mazda under AED 40,000 or booking a viewing. [Get a Google AI Studio key](https://aistudio.google.com/apikey)
+
+In the same terminal, start the FastAPI backend and leave it running.
 
 ```shell
 uv run uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-In a second terminal, start Streamlit and open [the assistant](http://127.0.0.1:8501).
+Open a second terminal in the project folder and start the Streamlit interface.
 
 ```shell
 uv run streamlit run app.py --server.address 127.0.0.1
 ```
+
+Keep both terminals open while using [the assistant](http://127.0.0.1:8501).
 
 ## Why this stack
 
@@ -33,23 +37,12 @@ FastAPI imports the workbook and retains seller excerpts for facts extracted fro
 
 Listings #4, #12 and #80 simulate managed cars. Chat and calendar bookings share availability checks for half-hour viewings Monday through Saturday, 08:00–20:00 Dubai time. A buyer’s stated maximum budget and needs qualify a lead for `runtime/leads.csv`. A production version could connect to live seller calendars and support authenticated profiles across devices.
 
-## Terminal evidence
+## Screenshots
 
-**Session 1 — inventory exploration.** Excerpts from a local run with the supplied workbook.
+**Session 1 — inventory exploration.** The buyer finds a Mazda under AED 40,000, asks its price and saves it.
 
-```text
-Buyer: My budget is under AED 40,000. I need parking sensors. Show me Mazda cars.
-Assistant: I found 1 Mazda listing under AED 40,000. Best matches are ranked by the seller’s listing text.
-Listings: #12 2019 mazda 3
-Buyer: What is its price?
-Assistant: 2019 Mazda 3 (#12) lists AED 35,000 as its asking price. The source says “PRICE REDUCED 35000 AED Mazda 3 2019 Model Scratch less”.
-Buyer: Save the first one
-Assistant: Saved 2019 Mazda 3 (#12) to your shortlist.
-```
+![The assistant quotes the Mazda’s AED 35,000 asking price and saves listing 12.](assets/inventory-conversation.png)
 
-**Session 2 — returning buyer.** The backend restarted and opened a new chat with the same buyer token.
+**Session 2 — returning buyer.** After selecting **New chat**, the buyer asks about their budget. The assistant recalls the budget, parking sensors and saved car from the previous conversation.
 
-```text
-Buyer: What was my budget?
-Assistant: Your saved name is Noor. Your saved budget is under AED 40,000. You told me you need parking sensors. Saved cars: #12. Last search: mercedes-benz.
-```
+![A new chat recalls the AED 40,000 budget, parking sensors and saved listing 12. Both chats appear in the sidebar.](assets/returning-buyer.png)
